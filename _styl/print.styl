@@ -1,0 +1,229 @@
+html,
+body,
+.app
+  background: none
+  display: block
+
+body:has(main.printer)
+  background: none
+
+*
+  box-shadow: none !important
+  text-shadow: none !important
+
+main
+  width: 100% !important
+  height: auto !important
+  padding: 20px !important
+  overflow: visible !important
+  position: static !important
+  perspective: none !important
+  background: none !important
+  display: block !important
+  all: unset !important
+
+.item
+  width: 100% !important
+  height: auto !important
+  display: block !important
+  transform: none !important
+
+.box
+  background: none !important
+  border: none !important
+  display: block !important
+  position: static !important
+
+  &.box-left,
+  &.box-right,
+  &.box-top,
+  &.box-bottom,
+  &.box-back
+    display: none !important
+
+.shelf,
+.cubby1 .container
+  display: none !important
+
+.cubby
+  width: 100%
+  display: block
+  height: 100% !important
+  border: none !important
+  position: static !important
+  all: unset !important
+
+  & > .shadow-top,
+  & > .shadow-bottom
+    display: none !important
+
+[class^='container']
+  display: block !important
+
+.item
+  width: 100% !important
+  height: auto !important
+  max-width: 100% !important
+  margin: 0 0 20px !important
+  display: block !important
+  position: static !important
+  .box-front
+    position: static !important
+    display: block !important
+    &::after
+      display: none !important
+    div
+      padding: 0 !important
+      display: block !important
+      position: static !important
+      background: none !important
+      &::after,
+      &::before
+        display: none !important
+      h1, h2, h3, p, span
+        writing-mode: horizontal-tb !important
+        padding: 0 !important
+        color: black !important
+        font-size: 16px !important
+        line-height: 1.4 !important
+        text-transform: none !important
+        font-weight: 400 !important
+
+        &::after
+          display: none !important
+
+  span.date
+    margin-left: 20px !important
+
+.marquee,
+.cube,
+.file,
+.storage1,
+.storage2,
+.frame,
+.book img
+  display: none !important
+
+main.printer
+
+  .avatar
+    img
+      display: block !important
+      background: none
+    
+    &::after
+      display: none
+
+  .bulletin,
+  .cubby
+    display: none !important
+
+  .print-out
+    width: 100%
+    max-width: none
+    margin: 0
+    transform: none
+    position: static
+    background: none
+    display: block
+
+    .paper-shadow-wall
+      display: none
+
+    .paper
+      width: 100%
+      position: static
+      background: none
+      border: none
+      display: block
+
+      .box-top
+        display: none
+
+      .box-front
+        background: none
+        border: none
+
+        &::before,
+        &::after
+          display: none
+    
+        & > div
+          background: none
+          border: none
+
+          &::before,
+          &::after
+            display: none
+
+        .content
+          width: 100%
+          margin: 0
+          padding: 20px
+          display: block
+          
+          h2.print
+            margin-top: 0
+            font-family: $dotmatrix !important
+
+          hr
+            margin-top: 30px
+            margin-bottom: 30px
+  
+  .dateline
+    margin: 20px 0 !important
+
+  .thought + .thought
+    margin-top: 10px !important
+
+.thought-detail
+  main.printer
+    
+    h2.print
+      display: block !important
+
+    small.date
+      text-align: left
+      margin-top: 1em !important
+
+  img
+    max-width: 50%
+
+  lite-youtube,
+  video
+    display: none
+
+  lite-youtube + span.screenreader,
+  video + span.screenreader
+    height: auto
+    width: 100%
+    padding: 15px !important
+    display: block !important
+    position: static
+    clip: none
+    clip-path: none
+    white-space: normal
+    border: 1px dotted black
+    
+    span
+      font-weight: bold
+
+h1, h2, h3, h4
+  break-after: avoid
+  page-break-after: avoid
+
+img, table, pre, blockquote, p
+  break-inside: avoid
+  page-break-inside: avoid
+
+a[href]:not([href^="#"]):not([href^="javascript:"]):not([href=""])::after
+  content: ' (' attr(href) ')'
+  font-size: 90%
+  word-break: break-all
+  
+.twitter-tweet
+  a.author-name::after,
+  a.author-handle::after,
+  a.twitter-logo::after,
+  .tweet-date a::after
+    content: '' !important

@@ -2,50 +2,18 @@
 * $TYPE
 --------------------------------------------------------------------*/
 
-h1, h2, h3
-  text-wrap: pretty
-
-h1
-  line-height: 1.1
-  font-family: $font-heading
-  font-size: var(--font-xl)
-
-h2
-  line-height: 1.2
-  font-size: var(--font-md)
-  font-family: $font-bold
-  text-transform: uppercase
-  scroll-margin-top: 20px
-  
-  @media screen and (max-width: $bp-sm - 1)
-    font-size:   calc(var(--font-md) - .2rem)
-
-h3
-  line-height: 1.2
-  font-size: var(--font-base)
-  font-family: $font-bold
-  text-transform: uppercase
-
-// p, li {
-//   text-wrap: pretty
-// }
-
-.light
-  font-family: $font-light
-
 em
-  font-weight: inherit
-  font-family: $font-italic
+  font-style: italic
 
 strong
-  font-family: $font-bold
+  font-weight: 600
 
 small,
 .small
   font-size: var(--font-sm)
 
 ul.bullets
-  list-style-type: disc
+  list-style-type: square
   padding-left: 1rem
 
 figcaption
@@ -55,10 +23,10 @@ p code,
 ul code,
 h2 code,
 figcaption code
-  padding: 3px 5px
-  border: $ui-border-dotted
-  font-size: var(--font-sm)
-  font-weight: 500
+  padding: 3px 6px
+  background-color: white(.2)
+  border: $ui-border-thin
+  font-weight: 400
   color: var(--text-color)
   align-self: center
 
@@ -70,8 +38,8 @@ h2 code
   text-transform: none
 
 pre, code
-  font-family: monospace
   border-radius: 3px
+  font-family: monospace
 
 pre
   white-space: pre-wrap
@@ -80,8 +48,5 @@ pre
 pre code
   padding: 1em
   background-color: var(--pre-bg)
-  font-size: var(--font-xs)
+  font-size: var(--font-sm)
   display: block
-
-.no-js pre
-  padding: 1em

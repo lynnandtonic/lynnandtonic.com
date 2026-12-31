@@ -1,4 +1,28 @@
+
 .gifs
+  .content
+    max-width: 700px
+    padding: 20px
+    border: $ui-border-thin
+
+  @supports(container-type: inline-size)
+    background-color: $green
+    padding: var(--p)
+    display: grid
+    justify-content: center
+
+    .content
+      width: 100%
+      max-width: 600px
+      margin: 0
+      padding: var(--content-padding)
+      background-color: $offwhite
+      border: 3px solid black
+      box-shadow: 10px 10px 0 black
+      font-size: var(-font-base) !important
+
+  a.skip-link
+    display: none
 
   .gif-preview
     display: block

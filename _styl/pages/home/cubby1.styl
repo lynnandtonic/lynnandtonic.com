@@ -1,0 +1,249 @@
+ /*--------------------------------------------------------------------
+* $HOME - CUBBY 1
+--------------------------------------------------------------------*/
+
+.cubby1
+  gap: 0
+
+  .book1
+    .box
+      --box-d: 300px
+      --box-color: $teal
+      --box-font-md: 2.7cqh
+      font-weight: 600
+      color: black(.5)
+
+  .book2
+    --item-push: -100px
+    .box
+      --box-color: $purple
+      --box-font-md: 5cqh
+      font-weight: 400
+      color: $pink
+    .box-front
+      div
+        &::after
+          content: ''
+          margin-inline-end: 0
+          background: radial-gradient(circle, $pink 20%, transparent 21%) 50% 50% / 10px 10px
+          background-repeat: space
+
+  .book3
+    .box
+      --box-color: $tan
+      --box-radius: 8px
+      --box-font-md: 2.5cqh
+      font-weight: 600
+      color: black(.7)
+      text-transform: uppercase
+    .box-front
+      div
+        &::after
+          content: ''
+          aspect-ratio: 1
+          display: block
+          background: radial-gradient(circle, var(--box-color) 30%, transparent 30.5%)
+          background-color: black(.6)
+          background-repeat: no-repeat
+        span
+          display: flex
+          gap: 1em
+          &::after
+            content: 'Design + Dev'
+            font-weight: 400
+
+  .book4
+    .box
+      --box-font-md: 3.4cqh
+      --box-color: $pink
+      font-weight: 600
+      color: darken($red,10)
+
+  .container
+    flex: 1
+    flex-direction: column
+    justify-content: flex-end
+
+  .marquee
+    .box
+      --box-d: 300px
+      --box-radius: 5px
+      --box-color: $brown
+    .box-top
+      border-bottom-width: 15px
+
+  .cube
+    --item-w: var(--cube-w)
+    --item-h: var(--cube-w)
+    .box
+      --box-d: var(--cube-w)
+      --box-radius: 9px
+      --box-color: #111
+    .box-front
+      border-bottom-left-radius: 0
+    .box-left
+      border-bottom-left-radius: 0
+
+//- LANDSCAPE
+//--------------------------------------
+@container cubby (aspect-ratio > 1/1)
+
+  .cubby1
+    
+    & + .shelf .box-top,
+    & > .box-bottom.fallback
+      background-image: $shelfgradient, linear-gradient(to bottom, black(.5) 77%, black(0) 77%)
+
+    & > .box-back
+      .photo
+        --photo-color: darken($blue,20)
+
+    .book
+      margin-right: 1px
+      .box-front
+        border-right: 0
+
+        &::after
+          border-right: var(--dotted-w) dotted black
+
+    .book1
+      --item-w: 5cqw
+      --item-h: 95cqh
+      --item-max-w: 70px
+      margin-left: 10px
+      box-shadow: -10px 2px 0 -5px black
+
+    .book2
+      --item-w: 10cqw
+      --item-h: 90cqh
+      .box-front
+        div
+          &::after
+            width: 100%
+            height: 35%
+
+    .book3
+      --item-w: 7cqw
+      --item-h: 95cqh
+      --item-max-w: 75px
+      .box-front
+        div
+          &::after
+            width: 35%
+
+    .book4
+      --item-w: 7cqw
+      --item-h: 92cqh
+      --item-max-w: 70px
+      transform-origin: top left
+      transform: translateZ(var(--item-push-z)) rotateZ(-3deg) translateY(-1px)
+      .box-front
+        div
+          background-image: linear-gradient(to top, $red 50%, transparent 50%)
+      .box-right
+        background-image: linear-gradient(to top, darken($red,10) 50%, transparent 50%)
+        &::before
+          content: 'The Archive'
+          width: 100%
+          height: 50%
+          padding: 1em
+          padding-bottom: .5em
+          padding-left: .5em
+          display: flex
+          align-items: flex-end
+          line-height: 1
+    // shadow on previous book
+    .book:has(+ .book4):hover
+      .box-right
+        background-image: linear-gradient(to left, black 86%, black(0) 86%)
+    .book:has(+ .book4)
+      .box-right
+        background-image: linear-gradient(to left, black 88%, black(0) 88%)
+        background-size: 100% 90%
+        background-repeat: no-repeat
+        background-position: center bottom
+    .book:has(+ .book4:hover)
+      .box-right
+        background-image: linear-gradient(to left, black 90%, black(0) 90%)
+
+    .container
+      margin-left: clamp(20px, 7cqw, 60px)
+      align-items: center
+
+    .marquee
+      --item-w: 90%
+      --item-h: 34vh
+      --item-push: -100px
+      .box-left
+        --box-color-shade: 100%
+      .box-top
+        --box-color-shade: 40%
+
+    .cube
+      --cube-w: clamp(100px, 28cqh, 300px)
+      --item-push: -150px
+      --sticker-m: 1cqh
+      margin-left: 40%
+      transform: translateZ(var(--item-push)) translateX(-5cqw) translateY(1px) rotateY(13deg)
+      
+      .box-bottom.shadow
+        transform: rotateX(90deg) rotateZ(10deg) translateX(-15cqw) translateZ(1px)
+        opacity: .5
+
+//- PORTRAIT
+//--------------------------------------
+@container cubby (aspect-ratio \<\= 1/1)
+
+  .cubby1
+    
+    & + .shelf .box-top,
+    & > .box-bottom.fallback
+      background-image: $shelfgradient, linear-gradient(to bottom, black 81%, black(0) 81%)
+
+    .book1
+      --item-w: 100cqw
+      --item-h: 8cqh
+
+    .book2
+      --item-w: 96cqw
+      --item-h: 12cqh
+      .box
+        --box-font-md: 3.5cqh
+      .box-front
+        div
+          &::after
+            width: 30%
+            height: 100%
+
+    .book3
+      --item-w: 93cqw
+      --item-h: 9cqh
+      --item-push: -96px
+      margin-left: 8%
+      .box-front
+        div
+          &::after
+            height: 35%
+            margin-right: 1em
+
+    .book4
+      --item-w: 97cqw
+      --item-h: 10cqh
+      --item-push: -130px
+      margin-left: -2%
+      .box-front
+        div
+          background-image: linear-gradient(to left, $red 50%, transparent 50%)
+      .box-top
+        background-image: linear-gradient(to left, darken($red,10) 50%, transparent 50%)
+
+    .marquee
+      --item-w: 84cqw
+      --item-h: 28cqh
+      --item-push: -140px
+
+    .cube
+      --cube-w: clamp(100px, 38cqw, 250px)
+      --item-push: -200px
+      --sticker-m: 1cqw
+      transform: translateZ(calc(var(--item-push) + 1vh)) rotateY(15deg) translateX(-20%)

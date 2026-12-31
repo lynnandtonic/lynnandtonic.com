@@ -11,19 +11,40 @@
 @import 'components/base'
 @import 'components/type'
 @import 'components/links'
-@import 'components/icons'
 @import 'components/video'
-@import 'components/nav'
-@import 'components/header'
 @import 'components/content'
 @import 'components/tweets'
-@import 'components/footer'
 
-@import 'pages/home'
-@import 'pages/work'
-@import 'pages/about'
-@import 'pages/thoughts'
-@import 'pages/thought-detail'
-@import 'pages/archive'
-@import 'pages/fourohfour'
+// there is some @supports styling in the gifs file also
 @import 'pages/gifs'
+
+// for older browsers
+@import 'pages/page-fallback'
+
+// for newer browsers
+@supports(container-type: inline-size)
+
+  @import 'components/type-printer'
+  @import 'components/content-printer'
+  @import 'components/footer'
+
+  @import 'pages/page'
+  @import 'pages/printer/page-printer'
+  @import 'pages/printer/printer-bulletin'
+
+  @import 'pages/home/book'
+  @import 'pages/home/photo'
+  @import 'pages/home/post-it'
+  @import 'pages/home/cubby-archives'
+  @import 'pages/home/cubby1'
+  @import 'pages/home/cubby1-marquee'
+  @import 'pages/home/cubby1-cube'
+  @import 'pages/home/cubby2'
+  @import 'pages/home/cubby3'
+  @import 'pages/home/cubby3-file'
+  @import 'pages/home/cubby4'
+
+  @import 'pages/about'
+  @import 'pages/thoughts'
+  @import 'pages/thought-detail'
+  @import 'pages/fourohfour'

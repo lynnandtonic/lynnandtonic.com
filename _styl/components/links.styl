@@ -4,7 +4,8 @@
 
 link-default()
   text-decoration: underline
-  text-decoration-thickness: 1px
+  text-decoration-style: dotted
+  text-decoration-thickness: 2px
   text-underline-offset: 3px
 
 link-alt()
@@ -13,45 +14,48 @@ link-alt()
   &:hover
     link-default()
     background-color: transparent
-    color: var(--text-color)
+    text-decoration-thickness: 1px
     text-decoration-style: wavy
 
 a
   link-default()
-  color: var(--text-color)
+  color: black
   font-weight: 550
   position: relative
 
-
   &:hover
+    text-decoration-thickness: 1px
     text-decoration-style: wavy
 
+  .content &
+    &:focus:focus-visible
+      focus-link()
+    &:hover
+      text-decoration: none
+      background-color: $shelf
+
   &:focus:focus-visible
-    focus()
+    focus-img()
     text-decoration: none
     transition: none
 
   &:focus:not(:focus-visible)
     outline: none
 
-  &:not(:has(figure)):active
-    transform: translateY(1px)
-
   &.skip-link
     padding: .4em 1em
     position: fixed
     left: 1em
     top: 1em
-    // border: $ui-border-thick
     clip: rect(0 0 0 0)
     z-index: 200
 
     &:hover
       color: inherit
 
-    &:focus
+    &:focus:focus-visible
       clip: unset
-      focus-img()
+      focus-skip()
 
 a.button,
 button
@@ -63,12 +67,7 @@ button
   color: var(--bg-color)
   cursor: pointer
 
-a.button,
-button
   &:active
     transform: translateY(1px)
   &:focus:focus-visible
-    focus-btn()
-
-button
-  font-family: $font-base
+    focus-img()

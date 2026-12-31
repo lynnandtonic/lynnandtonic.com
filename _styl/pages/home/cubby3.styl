@@ -1,0 +1,142 @@
+ /*--------------------------------------------------------------------
+* $HOME - .CUBBY 3
+--------------------------------------------------------------------*/
+
+.cubby3
+  margin-top: 0
+  
+  .container2
+    margin-top: 0
+
+  .archive
+
+    &:nth-of-type(1)
+      .box
+        --mag-color: $purple
+        --mag-text: $offwhite
+
+    &:nth-of-type(2)
+      .box
+        --mag-color: $navy
+        --mag-text: $offwhite
+
+    &:nth-of-type(3)
+      .box
+        --mag-color: $blue
+
+    &:nth-of-type(4)
+      .box
+        --mag-color: $teal
+
+    &:nth-of-type(5)
+      .box
+        --mag-color: $shelf
+
+    &:nth-of-type(6)
+      .box
+        --mag-color: $orange
+
+    &:nth-of-type(7)
+      .box
+        --mag-color: $red
+        --mag-text: $offwhite
+
+    &:nth-of-type(8)
+      .box
+        --mag-color: $pink
+
+    &:nth-of-type(9)
+      .box
+        --mag-color: $pink2
+
+    &:nth-of-type(10)
+      .box
+        --mag-color: $tan
+
+  .file
+    .box
+      --box-d: 220px
+      --box-radius: 5px
+      --box-color: $tan
+    .box-top
+      border-bottom-width: 10px
+      border-top: none
+      --box-color-shade: 50%
+
+
+//- LANDSCAPE
+//--------------------------------------
+@container cubby (aspect-ratio > 1/1)
+
+  .cubby3
+    
+    & + .shelf .box-top,
+    & > .box-bottom.fallback
+      background-image: $shelfgradient, linear-gradient(to bottom, black(.5) 80%, black(0) 80%)
+
+    .container1
+      flex: 1
+      justify-content: center
+      container-type: inline-size
+      container-name: file-container
+
+    .container2
+      width: 40cqw
+
+    .file
+      --item-w: 100%
+      --item-h: 70cqh
+      --item-push: -60px
+      margin-left: 10px
+      box-shadow: -10px 2px 0 -5px black
+      .box-right
+        --box-color-shade: 50%
+
+    .archive
+      --item-push: -90px
+      
+      &:not(:first-of-type)
+        .box-left
+          --box-color-shade: 60%
+
+      .box-front
+        border-left: 0
+
+      &:first-of-type
+        .box-left
+          --box-color: var(--mag-color)
+        .box-front
+          &::after
+            width: calc(100% + 2px)
+            height: calc(100% - 4px)
+            right: 0
+            top: 0
+            border-left: var(--dotted-w) dotted black
+
+
+//- PORTRAIT
+//--------------------------------------
+@container cubby (aspect-ratio \<\= 1/1)
+
+  .cubby3
+    flex-direction: column
+    justify-content: flex-end
+    
+    & + .shelf .box-top,
+    & > .box-bottom.fallback
+      background-image: $shelfgradient, linear-gradient(to bottom, black 82%, black(0) 82%)
+
+    .container
+      flex-direction: column
+      
+    .file
+      --item-w: 90cqw
+      --item-h: 40cqh
+      --item-push: -100px
+      
+    .archive
+
+      &:first-of-type
+        .box-top
+          --box-color: var(--mag-color)
+

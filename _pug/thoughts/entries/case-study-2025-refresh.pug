@@ -36,8 +36,8 @@ block content
     <video class="wide" width="100%" preload="metadata" loop controls playsinline poster="/assets/images/thoughts/case-study-2025-resize-poster.jpg">
       <source src="/assets/images/thoughts/case-study-2025-resize.mp4" type="video/mp4">
       Sorry, your browser doesn’t support embedded videos.
-      <span class='screenreader'>browser window resizing to show a narrow column of website content stretching and squashing and then bouncing back to its former width</span>
     </video>
+    <span class='screenreader'><span>Video description:</span> browser window resizing to show a narrow column of website content stretching and squashing and then bouncing back to its former width</span>
 
     ## Squash and stretch
 
@@ -108,16 +108,16 @@ block content
     <video class="wide" width="100%" preload="metadata" loop controls playsinline poster="/assets/images/thoughts/case-study-2025-resize2-poster.jpg">
       <source src="/assets/images/thoughts/case-study-2025-resize2.mp4" type="video/mp4">
       Sorry, your browser doesn’t support embedded videos.
-      <span class='screenreader'>content stretches and squashes as the browser resizes, but it stays that way</span> 
     </video>
+    <span class='screenreader'><span>Video description:</span> content stretches and squashes as the browser resizes, but it stays that way</span> 
 
     It’s stretching! But there’s a few issues. When you scale smaller, the `scaleX` value will eventually become negative which causes the content to flip horizontally, which I don’t want. 
 
     <video class="wide" width="100%" preload="metadata" loop controls playsinline poster="/assets/images/thoughts/case-study-2025-resize3-poster.jpg">
       <source src="/assets/images/thoughts/case-study-2025-resize3.mp4" type="video/mp4">
       Sorry, your browser doesn’t support embedded videos.
-      <span class='screenreader'>when the browser scales a lot smaller, the content squashes and then flips backwards and starts to grow again</span>
     </video>
+    <span class='screenreader'><span>Video description:</span> when the browser scales a lot smaller, the content squashes and then flips backwards and starts to grow again</span>
 
     I can add a `Math.max()` to make sure `scaleX` never goes below a value I set.
 
@@ -128,8 +128,8 @@ block content
     <video class="wide" width="100%" preload="metadata" loop controls playsinline poster="/assets/images/thoughts/case-study-2025-resize4-poster.jpg">
       <source src="/assets/images/thoughts/case-study-2025-resize4.mp4" type="video/mp4">
       Sorry, your browser doesn’t support embedded videos.
-      <span class='screenreader'>the content squashes down to a few pixels wide and stays that width</span>
     </video>
+    <span class='screenreader'><span>Video description:</span> the content squashes down to a few pixels wide and stays that width</span>
 
     Next, I want the site to reset back to the `436px` width when I stop resizing the browser. I can add a `Timeout` and an `EventListener` that resets the transform so I can scale again.
 
@@ -160,8 +160,8 @@ block content
     <video class="wide" width="100%" preload="metadata" loop controls playsinline poster="/assets/images/thoughts/case-study-2025-resize5-poster.jpg">
       <source src="/assets/images/thoughts/case-study-2025-resize5.mp4" type="video/mp4">
       Sorry, your browser doesn’t support embedded videos.
-      <span class='screenreader'>the content stretches and squashes, but then snaps back to its original width</span>
     </video>
+    <span class='screenreader'><span>Video description:</span> the content stretches and squashes, but then snaps back to its original width</span>
 
     And to make the effect feel nice, I added a little bounce transition when the reset happens.
 
@@ -174,8 +174,8 @@ block content
     <video class="wide" width="100%" preload="metadata" loop controls playsinline poster="/assets/images/thoughts/case-study-2025-resize-poster.jpg">
       <source src="/assets/images/thoughts/case-study-2025-resize.mp4" type="video/mp4">
       Sorry, your browser doesn’t support embedded videos.
-      <span class='screenreader'>the content stretches and squashes, but then snaps back to its original width but with a playful bounce effect</span>
     </video>
+    <span class='screenreader'><span>Video description:</span> the content stretches and squashes, but then snaps back to its original width but with a playful bounce effect</span>
 
     I love the silliness of the effect and how, like many years past, you have to resize to discover it. This post about it on Bluesky warms my heart:
 

@@ -60,14 +60,14 @@ block content
 
     <div class='wide'>
       <lite-youtube videoid='zsnN5LSrIKs' playlabel='Edgar Wright Scene Transitions'></lite-youtube>
-      <span class='screenreader'>Video shows a few examples of match cuts in Edgar Wright films. One scene cuts from a man lying in a bed to the bed the next day, empty. Another scene cuts from some empty pint glasses to full ones. And another cuts from two men laying in bed to just one still asleep and an empty spot where the other once was.</span>
+      <span class='screenreader'><span>Video description:</span> Video shows a few examples of match cuts in Edgar Wright films. One scene cuts from a man lying in a bed to the bed the next day, empty. Another scene cuts from some empty pint glasses to full ones. And another cuts from two men laying in bed to just one still asleep and an empty spot where the other once was.</span>
     </div>
 
     It also got me thinking about multiverses. Like how in the show *Fringe*, match cuts and lens flare transitions showed us we were moving between the two universes.
 
     <div class='wide'>
       <lite-youtube videoid='0lYfYnOeGPg' playlabel='Fringe - Crossing from Alternate Universe'></lite-youtube>
-      <span class='screenreader'>Shows the New York City skyline with a bronze Statue of Liberty and the Twin Towers still standing. It cuts to the same skyline but with the Towers missing and the green Statue of Liberty we recognize.</span>
+      <span class='screenreader'><span>Video description:</span> Shows the New York City skyline with a bronze Statue of Liberty and the Twin Towers still standing. It cuts to the same skyline but with the Towers missing and the green Statue of Liberty we recognize.</span>
     </div>
 
     These cuts sometimes move us from earlier to later in time or from one place to another. That concept led me to the idea of a city street: one normal and one grungy after some apocalyptic event. I liked how they could be either present/future or parallel versions of the same place.
@@ -81,8 +81,8 @@ block content
     <video class="wide" width="100%" preload="metadata" loop controls playsinline poster="/assets/images/thoughts/case-study-2023-resize-poster.jpg">
       <source src="/assets/images/thoughts/case-study-2023-resize.mp4" type="video/mp4">
       Sorry, your browser doesn’t support embedded videos.
-      <span class='screenreader'>The website is black and white with a headling: Lynn Fisher Web Designer. When the browser is resized, it reveals a colorful street scene and a person walking through it. When it is resized larger and smaller, the street scene changes visually.</span>
     </video>
+    <span class='screenreader'><span>Video description:</span> The website is black and white with a headling: Lynn Fisher Web Designer. When the browser is resized, it reveals a colorful street scene and a person walking through it. When it is resized larger and smaller, the street scene changes visually.</span>
 
     The street scene is a single SVG exported from Illustrator. The way the file is configured in Illustrator does most of the work here. Essentially there are four layers to the artwork:
     - default (artwork that persists between shrinking and growing)
@@ -348,8 +348,8 @@ block content
     <video class="wide" width="100%" preload="metadata" loop controls playsinline poster="/assets/images/thoughts/case-study-2023-walking-poster.jpg">
       <source src="/assets/images/thoughts/case-study-2023-walking.mp4" type="video/mp4">
       Sorry, your browser doesn’t support embedded videos.
-      <span class='screenreader'>walking animation</span>
     </video>
+    <span class='screenreader'><span>Video description:</span> walking animation</span>
 
     But because I only want the walking animation to happen while the browser is resizing, I have to do a couple things. Earlier I mentioned that triggering something only on resize was a jittery mess, so I ended up adding a class of `active` when resizing _starts_ and setting a `timeout` to remove the class after a bit of time (500ms).
 
@@ -426,8 +426,8 @@ block content
     <video class="wide" width="100%" preload="metadata" loop controls playsinline poster="/assets/images/thoughts/case-study-2023-resize-poster.jpg">
       <source src="/assets/images/thoughts/case-study-2023-resize.mp4" type="video/mp4">
       Sorry, your browser doesn’t support embedded videos.
-      <span class='screenreader'>same resizing video as the top of the post</span>
     </video>
+    <span class='screenreader'><span>Video description:</span> same resizing video as the top of the post</span>
 
   h2#transitions Transitions and performance
 
@@ -437,8 +437,8 @@ block content
 
     <div class='wide'>
       <lite-youtube videoid='0lYfYnOeGPg' playlabel='Fringe - Crossing from Alternate Universe'></lite-youtube>
-      <span class='screenreader'>same New York City video from the top of the post</span>
     </div>
+    <span class='screenreader'><span>Video description:</span> same New York City video from the top of the post</span>
 
     I tried something like this! I had an animation run when you switched resize directions that did a nice little `scale()` transform and a saturation `filter`. The browsers did not like this one bit and it slowed things down so much it wasn’t going to work.
 
@@ -454,8 +454,8 @@ block content
     <video class="wide" width="100%" preload="metadata" loop controls playsinline poster="/assets/images/thoughts/case-study-2023-glitch-poster.jpg">
       <source src="/assets/images/thoughts/case-study-2023-glitch.mp4" type="video/mp4">
       Sorry, your browser doesn’t support embedded videos.
-      <span class='screenreader'>video shows the glitch layer appearing for a moment when you change resize directions</span>
     </video>
+    <span class='screenreader'><span>Video description:</span> video shows the glitch layer appearing for a moment when you change resize directions</span>
 
     The entire street scene and walking animation works pretty well in all major browsers I tried. Without hardware acceleration things get a bit more choppy, but still works ok.
 

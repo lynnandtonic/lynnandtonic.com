@@ -5,13 +5,33 @@ block vars
   - var pageDescription = 'Page not found.'
   - var bodyClass = 'fourohfour utility'
 
-block header
+//- block header
 
-  p.chapter ?
-  h1#content 404
+//-   h1#content
+//-     span 404
 
 block content
 
-  .container
-    .content
-      p Unfortunately what was here is now gone. Perhaps lost to time or perhaps it was never here at all.
+  .item.shelf.first
+    .box.box-front
+    .box.box-bottom
+  section.item.cubby
+    .box.box-back
+    .item.lost
+      .box.box-front
+        h1 404
+      .box.box-back
+      .box.box-left
+      .box.box-right
+      .box.box-top
+      .box.box-bottom
+      .box.box-bottom
+  .item.shelf
+    .box.box-front
+    .box.box-top
+    .box.box-bottom
+
+
+  //- .container
+  //-   .content
+  //-     p Unfortunately what was here is now gone. Perhaps lost to time or perhaps it was never here at all.

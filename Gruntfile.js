@@ -36,12 +36,14 @@ module.exports = function(grunt) {
                 files: {
                     'public/assets/css/main.css':              ['_styl/main.styl'],
                     'public/assets/css/monokai-sublime.css':   ['_styl/components/code-monokai.styl'],
-                    'public/assets/css/code.css':              ['_styl/components/code-panda.styl']
+                    'public/assets/css/code.css':              ['_styl/components/code-panda.styl'],
+                    'public/assets/css/print.css':              ['_styl/print.styl']
                     /*  ---------------------------------------------------
                         ARCHIVE NOTE:
                         These generated CSS files are in assets/css/archive
                         The following do not need autoprefixer
                         ---------------------------------------------------*/
+                    // 'public/assets/css/archive/2025.css':          ['_styl/archive/2025.styl'],
                     // 'public/assets/css/archive/2024.css':          ['_styl/archive/2024.styl'],
                     // 'public/assets/css/archive/2023.css':          ['_styl/archive/2023.styl'],
                     // 'public/assets/css/archive/2022.css':          ['_styl/archive/2022.styl'],

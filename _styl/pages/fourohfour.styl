@@ -2,3 +2,47 @@
 * $404
 --------------------------------------------------------------------*/
 
+.fourohfour
+  --lost-w: 20cqh
+  --lost-timing: 10s
+  
+  .cubby
+    align-items: center
+    justify-content: center
+
+  .lost
+    --item-w: var(--lost-w)
+    --item-h: var(--lost-w)
+    transform-origin: 50% 50% -10cqh
+    animation: lost var(--lost-timing) linear infinite
+
+    .box
+      --box-d: var(--lost-w)
+      --box-color: transparent
+      --box-color-shade: 0%
+      --box-radius: 0
+      display: grid
+      place-content: center
+      border: 2px solid $offwhite
+      color: $offwhite
+      backface-visibility: visible
+
+    .box-left,
+    .box-right,
+    .box-back
+      &::after
+        content: '404'
+
+    .box-back
+      transform: rotateY(180deg) translateZ(var(--box-d))
+
+    .box-bottom:last-child
+      border: 5px solid black
+      opacity: .2
+      transform: rotateX(90deg) translateZ(calc(((100cqh - var(--p) * 2) - var(--lost-w)) / 2 * -1))
+
+@keyframes lost
+  0%
+    transform: translateZ(-35px) rotateY(0deg)
+  100%
+    transform: translateZ(-35px) rotateY(360deg)

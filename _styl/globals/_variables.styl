@@ -2,12 +2,14 @@
 * $VARIABLES
 --------------------------------------------------------------------*/
 
-// Font Families
-$font-base = 'SydoniaAtramentiquaRegular', 'Times New Roman', serif
-$font-italic = 'SydoniaAtramentiquaItalic', 'Times New Roman', serif
-$font-bold = 'SydoniaAtramentiquaBold', 'Times New Roman', serif
-$font-light = 'SydoniaAtramentiquaLight', 'Times New Roman', serif
-$font-heading = 'Hubano-Rough', system-ui, 'Segoe UI', Roboto, sans-serif
+// Fonts
+
+$dotmatrix = 'DotMatrixSans-Regular', 'Courier New', monospace
+$dotmatrix-italic = 'DotMatrixSans-Italic', 'Courier New', monospace
+$dotmatrix-bold = 'DotMatrixSans-Bold', 'Courier New', monospace
+$dotmatrix-bolditalic = 'DotMatrixSans-BoldItalic', 'Courier New', monospace
+$dotmatrix-mono = 'DotMatrixMono-Regular', monospace
+
 
 // Mixins
 
@@ -42,17 +44,18 @@ visually-hidden()
 $bp-xs = 350px
 $bp-sm  = 500px
 
+$bp-lg = 1600px
+
 // UI elements
 
 $link-padding = .2em
 
-$ui-border-thick = 2px solid
-$ui-border-thin = 1px solid
-$ui-border-dotted = 1px dotted
+$ui-border-thick = 3px dotted
+$ui-border-thin = 1px dotted
 
-$focus-border-w = 4px
+$focus-border-w = 3px
 $focus-border = $focus-border-w solid var(--focus-color)
-$focus-offset = 3px
+$focus-offset = 5px
 
 linked-img()
   display: block
@@ -63,49 +66,57 @@ linked-img()
   &:hover
     color: inherit
 
-focus()
-  outline: $focus-border
-  outline-offset: $focus-offset
-  background-color: var(--bg-color)
-  box-shadow: 0 0 0 $focus-offset var(--bg-color),
-              ($focus-offset * 2) ($focus-offset * 2) 0 ($focus-border-w + $focus-offset) var(--text-color)
+focus-link()
+  outline: none
+  background-color: $shelf
+  box-shadow: none
+
+focus-skip()
+  background-color: $shelf
+  outline: 2px solid black
+  outline-offset: 0
+  box-shadow: 6px 6px 0 black
 
 focus-img()
-  outline: $focus-border
-  outline-offset: 0
-  box-shadow: ($focus-offset * 3) ($focus-offset * 3) 0 $focus-border-w var(--text-color)
-
-focus-btn()
-  outline: $focus-border
-  outline-offset: 0
-  box-shadow: ($focus-offset * 2) ($focus-offset * 2) 0 $focus-border-w var(--text-color)
+  outline: 3px solid black
+  outline-offset: 5px
+  box-shadow: 0 0 0 5px $shelf,
+              10px 10px 0 5px black
 
 // Colors
 
+$shelf = #ccab5a
+$rail = #7b683d
+
+$blue = #6e90a1
+$brown = #633f39
+$green = #455438
+$navy = #4f557c
+$orange = #b9634f
+$pink = #ba797c
+$pink2 = #c16871
+$purple = #52475f
+$red = #87444d
+$tan = #a48c77
+$teal = #508a68
+$offwhite = #ccc6c2
+$white = #e2dedc
+$charcoal = #333
+
 :root
 
-  --beige: #e4e2d7
-  // --red: #EB2D53
-  --red: #ff3b3b
-  --black: #111
+  --bg-color: $offwhite
+  --text-color: black
+  --focus-color: black
+  --pre-bg: white(.35)
 
-  --bg-color: light-dark(var(--beige), var(--black))
-  --text-color: light-dark(black, var(--red))
-  --border-solid: solid
-  --border-dotted: dotted
-  --light-color: light-dark(black(.3), red(.3))
-  --focus-color: light-dark(var(--red), white)
-  --pre-bg: light-dark(white, black)
-
-  --font-xs: .85rem
-  --font-sm: 1rem
+  --font-xs: .7em
+  --font-sm: .8em
   --font-base: 1.2rem
-  --font-md: 1.5rem
-  --font-lg: 2.3rem
-  --font-xl: 3rem
-  --font-xxl: 6rem
-
-  --color-mode: 'light'
+  --font-md: 1.2em
+  --font-lg: 1.5em
+  --font-xl: 2.2em
+  --font-xxl: 3em
   
   @media screen and (max-width: $bp-sm - 1)
     --content-padding: 1.2rem
@@ -113,6 +124,3 @@ focus-btn()
   @media screen and (min-width: $bp-sm)
     --content-padding: 2rem
 
-@media (prefers-color-scheme: dark)
-  :root
-    --color-mode: 'dark'

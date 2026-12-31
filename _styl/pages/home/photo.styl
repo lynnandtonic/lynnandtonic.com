@@ -1,0 +1,49 @@
+.photo
+  --item-w: 70cqh
+  --item-h: auto
+  --item-push: 0
+  --photo-color: darken($blue,25)
+  min-width: 250px
+
+//- LANDSCAPE
+//--------------------------------------
+@container cubby (aspect-ratio > 1/1)
+  .photo
+    --photo-rotate: 4deg
+    --photo-right: 12%
+    --photo-top: 10%
+    aspect-ratio: 1.4 / 1
+    position: absolute
+    right: var(--photo-right)
+    top: var(--photo-top)
+    transform: rotate(var(--photo-rotate))
+
+    div
+      width: 100%
+      height: 100%
+      position: relative
+      background-color: var(--photo-color)
+      border: 3px solid black
+      box-shadow: inset 0 0 0 3cqh darken($offwhite,25)
+      
+      &::before,
+      &::after
+        content: ''
+        position: absolute
+        display: block
+        
+      &::before
+        width: 40%
+        height: 9cqh
+        top: -8%
+        left: 30%
+        background-color: darken($offwhite, 30)
+        border: 3px solid black
+
+      &::after
+        width: 100%
+        height: 100%
+        background-color: black
+        transform-origin: top left
+        transform: rotate(2deg)
+        z-index: -1

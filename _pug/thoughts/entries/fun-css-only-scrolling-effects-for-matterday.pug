@@ -32,6 +32,7 @@ block content
       <source src="/assets/images/thoughts/matterday/videos/andyet-yeti-optimized.mp4" type="video/mp4">
       Sorry, your browser doesn’t support embedded videos.
     </video>
+    <span class='screenreader'><span>Video description:</span> A yeti sits at a desk in the lower left. As the user scrolls, text rises on the right and artwork money rises up in front of and behind the yeti</span>
 
     This time around I wanted to explore the idea of layers obscuring and revealing things to create different illusions and to experiment with scroll speeds.
 
@@ -76,6 +77,7 @@ block content
       <source src="/assets/images/thoughts/matterday/videos/stacked-sections-optimized.mp4" type="video/mp4">
       Sorry, your browser doesn’t support embedded videos.
     </video>
+    <span class='screenreader'><span>Video description:</span> Sections scroll up stacked one after the other.</span>
 
     The overlay is made of two nested `<div>`s. The `.overlay` container has a `position: sticky` so it stays fixed to the top even as its container scrolls. It uses `linear-gradient` (shown in the screenshot in red) to obscure the areas above and below the “viewport” and the `<div>` inside is transparent (to show the background layer beneath). A `border-radius` and `box-shadow` provide the viewport’s rounded rectangle shape.
 
@@ -124,6 +126,7 @@ block content
       <source src="/assets/images/thoughts/matterday/videos/overlay-sections-optimized.mp4" type="video/mp4">
       Sorry, your browser doesn’t support embedded videos.
     </video>
+    <span class='screenreader'><span>Video description:</span> Now the scrolling sections are obscured by a frame on the left.</span>
 
     ## Parallax visuals
 
@@ -248,6 +251,7 @@ block content
       <source src="/assets/images/thoughts/matterday/videos/foreground-parallax-optimized.mp4" type="video/mp4">
       Sorry, your browser doesn’t support embedded videos.
     </video>
+    <span class='screenreader'><span>Video description:</span> Layered artwork and text scroll at varying rates, creating a nice parallax effect.</span>
 
     It creates some nice, subtle movement without feeling like it’s overwhelming or intense scrolljacking. Next I’ll talk through a few of the specific effects (and some tradeoffs). 
 
@@ -293,6 +297,7 @@ block content
       <source src="/assets/images/thoughts/matterday/videos/focus-parallax-optimized.mp4" type="video/mp4">
       Sorry, your browser doesn’t support embedded videos.
     </video>
+    <span class='screenreader'><span>Video description:</span> A magnifying circle scrolls above a blurry pattern. The pattern inside the circle is focused.</span>
 
     One small hiccup here. Safari doesn’t like this `z-index` trick. Because of the `translateZ` on the foreground layers, it won’t allow for the container to sit below the overlay. A bit of a bummer (but also I get why it behaves that way). Resetting the `translateZ` does the trick, but then you lose the parallax that makes it feel a tiny bit nicer. So I opted to reset the `translateZ` only for Safari in this case (you can [see the code here](https://github.com/netlify/matterday.netlify.com/blob/main/styles/section-focus.css#L96-L117), not the nicest CSS I know sorry!).
 
@@ -326,6 +331,7 @@ block content
       <source src="/assets/images/thoughts/matterday/videos/calculator-parallax-optimized.mp4" type="video/mp4">
       Sorry, your browser doesn’t support embedded videos.
     </video>
+    <span class='screenreader'><span>Video description:</span> A little calculator scrolls up and a receipt of paper is printing out at a faster rate.</span>
 
     The gradient trails below the calculator serve the purpose of obscuring the long receipt when needed. Because the artwork is using `vw` units to scale depending on the width of the browser, if the window is taller than it is wide, the receipt would sometimes show. 
 
@@ -343,6 +349,7 @@ block content
       <source src="/assets/images/thoughts/matterday/videos/someday-list-optimized.mp4" type="video/mp4">
       Sorry, your browser doesn’t support embedded videos.
     </video>
+    <span class='screenreader'><span>Video description:</span> A todo list scrolls up with statuses dark and as they layer over a turquoise background, they are revealed.</span>
 
     This is achieved with some artwork prep. The pill shapes are cut out from the list “container” so it reveals whatever is behind it. The “Ready” text is the same color as the dark background so you can’t see it until the artwork is above the teal. No CSS needed, the image is doing the lifting here.
 

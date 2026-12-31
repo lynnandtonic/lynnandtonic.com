@@ -1,0 +1,482 @@
+/*--------------------------------------------------------------------
+* $PAGE PRINTER LAYOUT
+--------------------------------------------------------------------*/
+
+body:has(main.printer)
+  @media screen and (max-width: 500px)
+    --hole: 17px
+  @media screen and (min-width: 501px)
+    --hole: 30px
+  @media screen and (min-width: 1501px)
+    --hole: 40px
+
+main.printer
+  padding: 0
+  overflow-x: clip
+  background: $green
+
+  .cubby
+    --item-h: calc(100svh - var(--p) + 3px)
+    flex-direction: column
+    align-items: center
+    justify-content: flex-end
+
+    @media (prefers-reduced-motion: no-preference)
+      @supports (animation-timeline: view())
+        &:nth-of-type(2)
+          animation: cubbyZ linear both
+
+    .shadow-top,
+    .shadow-bottom,
+    .box-back
+      width: 400vw
+      margin-left: 0
+
+    // shadows
+    & + .shelf .box-front
+      background-image: none
+
+    & + .shelf .box-top,
+    & > .box-bottom.fallback
+      background-image: linear-gradient(black, black),
+                        linear-gradient(to right, black(.25) 50%, black(0) 50%),
+                        $shelfgradient
+      background-size: unquote("min(calc(98cqw * .91), 810px)"),
+                       160cqw 100%,
+                       100% 100%
+      background-position: 50% 50%,
+                           50% 0,
+                           0 0
+      background-repeat: no-repeat
+      @media screen and (min-width: 1250px)
+        background-size: unquote("min(calc((100cqw - 200px) * .91), 1440px)"),
+                         130cqw 100%,
+                         100% 100%
+
+  .shelf
+    .box-bottom,
+    .box-top
+      width: 400vw
+      left: 50%
+    .box-top
+      transform: rotateX(90deg) translateY(-100%) translateX(-50%)
+    .box-bottom
+      transform: rotateX(-90deg) translateY(100%) translateX(-50%)
+    .box-front
+      z-index: -1
+
+  .cubby > .box-bottom.fallback
+    width: 400vw
+    left: 50%
+    transform: rotateX(90deg) translateX(-50%)
+
+  .printer
+    --item-w: 98cqw
+    --item-h: 30cqh
+    --item-push: -40px
+    max-width: 900px
+    position: absolute
+    @media screen and (min-width: 1100px)
+      --item-w: calc(100cqw - 200px)
+      max-width: 1600px
+    .box
+      --box-d: 330px
+      --box-color: $charcoal
+      --box-font-md: 2.7cqh
+      --box-font-lg: 20px
+    .box-top
+      --box-color-shade: 20%
+    .box-front
+      background-image: linear-gradient(black, black)
+      background-position: 50% 100%
+      background-size: 100% 26%
+      background-repeat: no-repeat
+      border-top: 0
+      box-shadow: inset 0 .7cqh 0 0 white(.1)
+
+      &::after
+        width: calc(100% - 4px)
+        height: 0
+        content: ''
+        position: absolute
+        top: -2px
+        border-top: var(--dotted-w) dotted black
+
+      // buttons and things
+      div
+        width: 100%
+        height: clamp(50px, 30%, 80px)
+        margin-top: 2px
+        display: flex
+        align-items: center
+        justify-content: space-between
+        gap: 1em
+        container-type: size
+        overflow: clip
+        border-bottom: 3px solid black
+
+        &::after
+          content: ''
+          width: 100%
+          height: 100%
+          background-image: linear-gradient($navy, $navy),
+                            linear-gradient(black, black),
+                            linear-gradient($charcoal, $charcoal),
+                            linear-gradient(black, black),
+                            linear-gradient($charcoal, $charcoal),
+                            linear-gradient(black, black),
+                            radial-gradient($red 30%, black 30% calc(30% + 2px), black(0) calc(30% + 2px)),
+                            radial-gradient($tan 30%, black 30% calc(30% + 2px), black(0) calc(30% + 2px))
+          background-position: right 103px top calc(50% + 1px),
+                               right 100px top 50%,
+                               right 57px top calc(50% + 1px),
+                               right 54px top 50%,
+                               right 13px top calc(50% + 1px),
+                               right 10px top 50%,
+                               right 145px top 50%,
+                               right 170px top 50%
+          background-size: 28px calc(60cqh - 5px),
+                           33px 60cqh,
+                           28px calc(60cqh - 5px),
+                           33px 60cqh,
+                           28px calc(60cqh - 5px),
+                           33px 60cqh,
+                           30px 30px,
+                           30px 30px
+          background-repeat: no-repeat
+
+        button#printBtn
+          margin-left: 1em
+          padding: .5em 1em
+          display: block
+          background-color: $charcoal
+          border: 2px solid black
+          border-radius: 3px
+          font-weight: 500
+          color: $offwhite
+          font-size: .8em
+          pointer-events: auto
+
+  .cubby.wall
+    // Safari fix so sorry
+    @supports (hanging-punctuation: first) and (font: -apple-system-body) and (-webkit-appearance: none)
+      .box-back
+        display: none
+
+  // --- paper
+  .print-out
+    --item-w: 98cqw
+    --item-h: auto
+    --item-push: 0
+    max-width: 900px
+    @media screen and (min-width: 1100px)
+      --item-w: calc(100cqw - 200px)
+      max-width: 1600px
+    margin-top: calc(-100svh - 20.5cqh + var(--p) - 3px)
+    position: relative
+    left: 50%
+    display: flex
+    justify-content: center
+    transform-style: preserve-3d
+    transform: translateX(-50%)
+    z-index: 20
+
+  .paper-shadow-wall
+    --hole-lg: calc(var(--hole) * 2)
+    --item-w: 137.5%
+    --item-h: 96%
+    --item-push: 0
+    position: absolute
+    right: 0
+    top: 20cqh
+    opacity: 1
+    z-index: 1
+    display: none
+    pointer-events: none
+    @media (prefers-reduced-motion: no-preference)
+      @supports (animation-timeline: view())
+        display: block
+        animation: paperShadowWall linear both
+        animation-timeline: scroll()
+        animation-range: 0 100cqh
+    @media (prefers-reduced-motion: reduce)
+      display: none
+
+    .box
+      --box-color: transparent
+      --box-d: 400px
+      --box-radius: 0
+      border: 0
+
+    // shadows
+    .box-front
+      height: var(--box-h)
+
+      // shadow on on shelf bottom
+      &.one
+        --box-h: 28.5cqh
+        margin-top: calc(var(--box-h) * -1)
+        transform: translateZ(calc(var(--box-d) * -1))
+        transform-origin: 50% 100%
+        background-color: black
+        clip-path: polygon(calc(12% - 4px) 0, 100% 0, 100% 100%, 0% 100%)
+        @media (prefers-reduced-motion: no-preference)
+          @supports (animation-timeline: view())
+            display: block
+            animation: paperShadowShelfOne linear both
+            animation-timeline: scroll()
+            animation-range: 0 100cqh
+
+      // shadow on shelf edge
+      &.two
+        --box-h: calc(var(--p) * 1.5)
+        width: calc(88% + 4px)
+        right: 0
+        margin-top: calc(var(--box-h) * -1 - 1px)
+        transform: translateZ(calc(var(--box-d) * -1))
+        background: black
+        @media (prefers-reduced-motion: no-preference)
+          @supports (animation-timeline: view())
+            display: block
+            animation: paperShadowShelfTwo linear both
+            animation-timeline: scroll()
+            animation-range: 0 100cqh
+
+    // paper shadow
+    .box-back
+      --box-color-shade: 0%
+      background-image: radial-gradient(circle, black(0) 35%, black 35.5%),
+                        radial-gradient(circle, black(0) 35%, black 35.5%),
+                        linear-gradient(black, black)
+      background-position: 0 0,
+                           100% 0,
+                           50% 0
+      background-size: var(--hole-lg) var(--hole-lg),
+                       var(--hole-lg) var(--hole-lg),
+                       calc(100% - var(--hole-lg) * 2 + 2px) 100%
+      background-repeat: repeat-y
+      opacity: .12
+
+  @keyframes paperShadowShelfOne
+    0%, 50%
+      transform: translateZ(calc(var(--box-d) * -1)) scale(1, 0)
+      opacity: .7
+    100%
+      transform: translateZ(calc(var(--box-d) * -1)) scale(1, 1)
+      opacity: .1
+
+  @keyframes paperShadowShelfTwo
+    0%, 50%
+      transform: translateZ(calc(var(--box-d) * -1)) translateY(0)
+    100%
+      transform: translateZ(calc(var(--box-d) * -1)) translateY(-28.5cqh)
+
+  @keyframes paperShadowWall
+    0%
+      top: 49cqh
+    50%, 100%
+      top: 20.5cqh
+
+  .paper
+    --item-w: 90%
+    --item-push: 0
+    height: auto
+    justify-self: flex-start
+    position: static
+    display: flex
+    justify-content: center
+    font-family: $dotmatrix
+    container-type: inline-size
+    pointer-events: auto
+
+    .box
+      --box-color: $white
+      --box-d: 40px
+
+    .box-back
+      --box-color: black
+      --box-color-shade: 0%
+      --box-radius: 0
+      width: 102cqw
+      height: 20px
+      border: none
+      margin-top: -5px
+      transform: translateZ(calc(var(--box-d) * -1 + 2px))
+      @media (prefers-reduced-motion: no-preference)
+        @supports (animation-timeline: view())
+          width: 108cqw
+    
+    .box-top
+      --box-color-shade: 0%
+      background-image: linear-gradient(black(.2), black(.2)),
+                        radial-gradient(circle, black 35%, $white 35.5%),
+                        radial-gradient(circle, black 35%, $white 35.5%),
+                        radial-gradient(circle, black 35%, $white 35.5%),
+                        radial-gradient(circle, black 35%, $white 35.5%)
+      background-position: 0 0,
+                           calc(var(--hole) - 1px) 100%,
+                             calc(100% - var(--hole) + 1px) 100%,
+                           0 0,
+                           100% 100%
+      background-size: 100% 100%,
+                       4px 4px,
+                       4px 4px,
+                       var(--hole) var(--hole),
+                       var(--hole) var(--hole)
+      background-repeat: repeat-y
+      border-left: 3px solid black
+      border-right: 3px solid black
+      border-top-left-radius: 10px 50px
+      border-top-right-radius: 10px 50px
+
+    .box-front
+      --box-color: transparent
+      border: 0
+      position: relative
+      
+      & > div
+        background-image: linear-gradient(to bottom, black(.1) 15px, black(0) 15px),
+                          radial-gradient(circle, black 35%, $white 35.5%),
+                          radial-gradient(circle, black 35%, $white 35.5%),
+                          radial-gradient(circle, black(0) 35%, $white 35.5%),
+                          radial-gradient(circle, black(0) 35%, $white 35.5%),
+                          linear-gradient($white, $white)
+        background-position: 0 0,
+                             calc(var(--hole) - 1px) 100%,
+                             calc(100% - var(--hole) + 1px) 100%,
+                             0 0,
+                             100% 0,
+                             50% 0
+        background-size: 100% 100%,
+                         4px 4px,
+                         4px 4px,
+                         var(--hole) var(--hole),
+                         var(--hole) var(--hole),
+                         calc(100% - var(--hole) * 2 + 2px) 100%
+        background-repeat: repeat-y
+        border-left: 3px solid black
+        border-right: 3px solid black
+        border-top-left-radius: 5px 20px
+        border-top-right-radius: 5px 20px
+
+        &::before,
+        &::after
+          content: ''
+          height: 1px
+          position: absolute
+          display: block
+
+        &::before
+          width: calc(100% - 8px)
+          top: -1px
+          left: 4px
+          border-bottom: calc(var(--dotted-w) - 1px) dotted black
+
+        &::after
+          width: calc(100% - var(--hole) * 2)
+          bottom: -2px
+          left: var(--hole)
+          border-bottom: var(--dotted-w) dotted black
+
+    .content
+      width: calc(100% - var(--hole) * 2)
+      margin: 0 var(--hole)
+      padding: clamp(15px, 9cqw, 80px) clamp(15px, 5cqw, 80px)
+      // padding: 5cqw
+
+  footer.cubby
+    --item-w: 98cqw
+    --item-h: clamp(280px, 25cqw, 500px)
+    max-width: 900px
+    margin-top: calc(15cqh)
+    left: 50%
+    display: flex
+    justify-content: flex-end
+    align-items: center
+    z-index: 10 !important
+    transform: translateX(-50%)
+    perspective-origin: 50% 0%
+    @media screen and (min-width: 1100px)
+      --item-w: calc(100cqw - 200px)
+      max-width: 1600px
+
+    .container
+      height: 100%
+      display: flex
+      flex-direction: column
+      justify-content: flex-end
+      align-items: center
+      transform-style: preserve-3d
+      container-type: size
+      container-name: footer-social
+
+    .item.social
+      --item-h: 15cqh
+      min-height: 30px
+
+      .box
+        --box-font-md: 5cqh
+
+    @media screen and (max-width: 600px)
+      .container
+        width: 100%
+
+      .item.social
+
+        &.email
+          --item-w: 95%
+        &.blog
+          --item-w: 90%
+        &.mastodon
+          --item-w: 85%
+        &.bluesky
+          --item-w: 95%
+        &.github
+          --item-w: 98%
+        &.codepen
+          --item-w: 95%
+        &.letterboxd
+          --item-w: 98%
+
+    @media screen and (min-width: 601px)
+      .container
+        width: 90%
+
+      .item.social
+
+        &.email
+          --item-w: 75%
+        &.blog
+          --item-w: 80%
+        &.mastodon
+          --item-w: 73%
+        &.bluesky
+          --item-w: 80%
+          margin-left: 3%
+        &.github
+          --item-w: 85%
+        &.codepen
+          --item-w: 82%
+        &.letterboxd
+          --item-w: 88%
+
+    & + .shelf .box-front
+      background-image: none
+
+    // shadows
+    & + .shelf .box-top,
+    & > .box-bottom.fallback
+      background-repeat: no-repeat
+      background-image: linear-gradient(to right, black(.2) 50%, black(0) 50%),
+                        $shelfgradient
+      background-position: 50% 0,
+                           0 0
+      @media screen and (max-width: 600px)
+        background-size: 130cqw 82%,
+                         100% 100%
+      @media screen and (min-width: 601px) and (max-width: 1200px)
+        background-size: unquote("min(100cqw, 950px)") 82%,
+                         100% 100%
+      @media screen and (min-width: 1201px)
+        background-size: unquote("min(90cqw, 1700px)") 82%,
+                         100% 100%

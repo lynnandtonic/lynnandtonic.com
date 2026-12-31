@@ -1,0 +1,101 @@
+.cubby
+
+  .file
+    container-type: size
+    container-name: file
+
+    .box
+      will-change: transform
+
+    .box-front
+      border-top: 0
+
+      &::after
+        content: ''
+        position: absolute
+        z-index: 1
+
+      div
+        width: 100%
+        height: 100%
+        padding: 2.5cqh
+        display: grid
+        grid-template-columns: 1fr 1fr
+        gap: 2.5cqh
+        transform-style: preserve-3d
+        pointer-events: auto
+
+        a
+          display: grid
+          place-items: center
+          width: 100%
+          text-decoration: none
+          border: 3px solid black
+          will-change: transform
+          container-type: size
+          container-name: drawer
+          background-image: radial-gradient(circle at 50% 0, black 8%, black(0) 8.5%)
+          transform: translateZ(1px)
+          
+          &:hover
+            transform: translateZ(6px)
+            box-shadow: -.25cqw .25cqw 0 black
+
+          .label-frame
+            padding: clamp(3px, 2cqw, 5cqh)
+            display: block
+            background-color: darken($shelf,20)
+            background-image: linear-gradient(-135deg, $shelf 20%, transparent 20%)
+            border: 2px solid black
+            
+            .label
+              aspect-ratio: 3 / 1.2
+              width: 12ch
+              display: grid
+              place-items: center
+              background-color: $offwhite
+              border: 2px solid black
+              border-radius: 4px
+              box-shadow: inset -.5cqw .5cqw 0 black
+              font-family: Courier New, monospace
+              font-size: clamp(11px, 5cqw, 10cqh)
+              font-weight: 600
+              text-transform: uppercase
+
+          &:last-of-type
+            .label-text
+              transform: rotate(3deg) translateY(3%)
+
+
+//- CUBBY LANDSCAPE
+//--------------------------------------
+@container cubby (aspect-ratio > 1/1)
+
+  .cubby
+
+    .file
+      .box-front
+        border-top: 0
+        border-right: 0
+        &::after
+          width: 100%
+          height: 100%
+          left: 2px
+          bottom: 2px
+          border-top: var(--dotted-w) dotted black
+          border-right: var(--dotted-w) dotted black
+
+//- CUBBY PORTRAIT
+//--------------------------------------
+@container cubby (aspect-ratio \<\= 1/1)
+
+  .cubby
+
+    .file
+      .box-front
+        border-top: 0
+        &::after
+          width: 100%
+          height: calc(100% + 2px)
+          bottom: 0
+          border-top: var(--dotted-w) dotted black

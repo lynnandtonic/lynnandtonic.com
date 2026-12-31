@@ -2,34 +2,40 @@
 * $THOUGHTS LANDING
 --------------------------------------------------------------------*/
 
-.thoughts
+body.thoughts
 
-  .thoughts-list
-    grid-column: full
-    display: grid
-    gap: var(--content-padding)
+  .bulletin
 
-    @media screen and (min-width: $bp-sm)
-      grid-template-columns: minmax(auto, 7vw) 1fr
+    .photo
+      --photo-color: $red
+      transform: rotate(3deg) translateY(-5%)
 
-      .dateline
-        &::after
-          content: ''
-          flex: 1
-          height: 1px
-          display: block
-          background-color: var(--light-color)
+.thoughts-list
+  display: grid
+  gap: 1lh var(--content-padding)
+  pointer-events: auto
+
+  @media screen and (min-width: $bp-sm)
+    grid-template-columns: minmax(auto, 7vw) 1fr
+
+    .dateline
+      &::after
+        content: ''
+        flex: 1
+        height: 1px
+        display: block
+        border-bottom: $ui-border-thin
 
   .dateline
     margin-top: 0
     display: flex
     gap: .5em
     align-items: center
-    font-family: $font-base
     font-size: var(--font-xs)
-    font-weight: 400
-    color: var(--accent-color)
     grid-column: 1
+    
+    &::before
+      display: none
 
   .thought
     margin-top: 0

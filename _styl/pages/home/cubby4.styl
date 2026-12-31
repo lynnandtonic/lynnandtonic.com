@@ -1,0 +1,99 @@
+ /*--------------------------------------------------------------------
+* $HOME - .CUBBY 4
+--------------------------------------------------------------------*/
+
+.cubby4
+  margin-top: 0
+
+  .archive
+    .box
+      --box-color: $charcoal
+      --mag-text: $offwhite
+      color: var(--mag-text)
+    .box-front
+      div
+        &::before
+          padding-inline-end: 0
+
+  .container1,
+  .container2
+    display: flex
+    transform-style: preserve-3d
+
+  .container2
+    flex-direction: column
+    align-items: center
+    justify-content: center
+
+
+//- LANDSCAPE
+//--------------------------------------
+@container cubby (aspect-ratio > 1/1)
+
+  .cubby4
+
+    & + .shelf .box-top
+    & > .box-bottom.fallback
+      background-image: $shelfgradient, linear-gradient(to bottom, black(.5) 82%, black(0) 82%)
+
+  .cubby4
+    justify-content: flex-end
+    
+    & > .box-back
+      .photo
+        --photo-color: darken($red,20)
+        --photo-rotate: -3deg
+        --photo-right: 3%
+
+    .container1
+      width: 40%
+      min-width: calc(var(--archive-w) * 10)
+    .container2
+      width: 60%
+
+    .archive
+      
+      &:first-of-type
+        box-shadow: -7px 0 0 -5px black
+
+      .box-front
+        border-right: 0
+
+      &:not(:last-of-type)
+        .box-right
+          --box-color-shade: 60%
+
+      &:last-of-type
+        .box-front
+          &::after
+            width: calc(100% + 2px)
+            height: calc(100% - 4px)
+            height: 100%
+            left: 0
+            top: 0
+            border-right: var(--dotted-w) dotted black
+
+//- PORTRAIT
+//--------------------------------------
+@container cubby (aspect-ratio \<\= 1/1)
+
+  .cubby4
+    flex-direction: column
+    justify-content: flex-end
+    
+    & + .shelf .box-top
+    & > .box-bottom.fallback
+      background-image: $shelfgradient, linear-gradient(to bottom, black 86%, black(0) 86%)
+
+    .container1
+      width: 100%
+      flex-direction: column
+      min-width: auto
+    .container2
+      width: 100%
+
+    .archive
+      --item-push: -85px
+
+      .box-top
+        border-bottom: 0

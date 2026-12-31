@@ -2,34 +2,151 @@
 * $FOOTER
 --------------------------------------------------------------------*/
 
-.main-footer
-  margin-top: 4rem
-  font-size: var(--font-sm)
+.item.social
 
-  .footer-links
-    padding: 1em 0 .8em
-    display: flex
-    gap: .5em 1.5em
-    justify-content: space-between
-    align-items: center
-    border-top: $ui-border-thick
-    border-bottom: $ui-border-thick
-    line-height: 1
-    font-family: $font-light
+  &:hover
+    transform: translateZ(var(--item-push-hover))
 
-    @media screen and (max-width: $bp-xs)
-      flex-direction: column
+  .box-front
+    box-shadow: inset 0 .6cqh 0 0 white(.1)
 
-    nav
+  .box
+    --box-d: 250px
+    --box-font-md: 2cqh
+
+  .box-left,
+  .box-right
+    --box-color-shade: 60%
+
+  .box-left
+    backface-visibility: visible
+
+  // this makes it so the side's frontface is on the inside
+  .box-right
+    transform: rotateY(-90deg)
+
+  .box-top
+    --box-color-shade: 45%
+    border-bottom-width: 5px
+
+  .box-front
+    border-top: 0
+    &::after
+      content: ''
+      width: calc(100% - 4px)
+      height: calc(100% + 2px)
+      position: absolute
+      bottom: 0
+      border-radius: var(--box-radius)
+      border-top: var(--dotted-w) dotted black
+      z-index: 1
+    div
+      width: 100%
+      height: 100%
+      padding: 0 1em
       display: flex
+      justify-content: space-between
+      align-items: center
+      pointer-events: auto
+      
+      img
+        width: auto
+        height: 60%
+        aspect-ratio: 1 / 1
+        display: block
 
-      @media screen and (max-width: $bp-xs)
-        justify-content: center
+  &.email
+    --box-max-w: 700px
+    --item-push: -60px
+    .box
+      --box-color: $tan
+    .box-top
+      --box-color-shade: 30%
 
-      &.links
-        gap: .75em
-      &.icons
-        gap: .5em
+  &.mastodon
+    --box-max-w: 650px
+    --item-push: -75px
+    .box
+      --box-color: $purple
+      color: $offwhite
 
-    a
-      link-alt()
+  &.bluesky
+    --box-max-w: 700px
+    --item-push: -70px
+    .box
+      --box-color: $blue
+
+  &.github
+    --box-max-w: 750px
+    --item-push: -60px
+    .box
+      --box-color: $pink2
+
+  &.codepen
+    --box-max-w: 700px
+    --item-push: -70px
+    .box
+      --box-color: $orange
+
+  &.letterboxd
+    --box-max-w: 750px
+    --item-push: -60px
+    .box
+      --box-color: $teal
+
+  &.blog
+    --box-max-w: 680px
+    --item-push: -60px
+    .box
+      --box-color: $red
+      color: $offwhite
+
+//- LANDSCAPE
+//--------------------------------------
+@container cubby (aspect-ratio > 1/1)
+
+  main:not(.printer)
+
+    .item.social
+      --item-h: 6.2cqh
+      min-height: 30px
+
+      &.email
+        --item-w: 75%
+      &.blog
+        --item-w: 80%
+      &.mastodon
+        --item-w: 73%
+      &.bluesky
+        --item-w: 80%
+        margin-left: 3%
+      &.github
+        --item-w: 85%
+      &.codepen
+        --item-w: 82%
+      &.letterboxd
+        --item-w: 88%
+
+//- PORTRAIT
+//--------------------------------------
+@container cubby (aspect-ratio \<\= 1/1)
+
+  main:not(.printer)
+
+    .item.social
+      --item-h: 6cqh
+
+      &.email
+        --item-w: 95%
+      &.blog
+        --item-w: 90%
+      &.mastodon
+        --item-w: 85%
+      &.bluesky
+        --item-w: 95%
+      &.github
+        --item-w: 98%
+      &.codepen
+        --item-w: 95%
+      &.letterboxd
+        --item-w: 98%

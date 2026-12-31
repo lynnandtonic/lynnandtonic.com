@@ -1,0 +1,92 @@
+.book
+  pointer-events: auto
+  
+  a&:hover
+    --item-push-z: var(--item-push-hover)
+
+  .box
+    --box-d: 200px
+    
+
+  .box-front
+    z-index: 1
+    position: relative
+
+    &::after
+      content: ''
+      position: absolute
+
+    div
+      width: 100%
+      height: 100%
+      position: absolute
+      display: flex
+      justify-content: space-between
+      align-items: center
+      gap: .5em
+      line-height: 1
+
+      &::after
+        margin-inline-end: 1em
+
+      h1, h2, h3, h4, p, span
+
+        &:first-child
+          padding-inline-start: 1em
+        &:last-child
+          padding-inline-end: 1em
+
+
+//- CUBBY LANDSCAPE
+//--------------------------------------
+
+@container cubby (aspect-ratio > 1/1)
+
+  .book
+    .box-front
+      
+      &::after
+        width: calc(100% + 2px)
+        height: calc(100% - 4px)
+
+      div
+        flex-direction: column
+        box-shadow: inset 0 .5cqh 0 0 white(.2)
+
+        h1, h2, h3, h4, p, span, &::after
+          writing-mode: vertical-rl
+
+    .box-top
+      transform: rotateX(90deg) translateY(-100%) translateZ(-8px)
+      background-color: unquote("color-mix(in srgb, " + $offwhite + ", black 40%)")
+      transform-style: preserve-3d
+
+    // .box-back
+    //   transform: translateZ(calc(var(--box-d) * -1)) translateY(8px)
+
+
+//- CUBBY PORTRAIT
+//--------------------------------------
+
+@container cubby (aspect-ratio \<\= 1/1)
+
+  .book
+
+    .box-front
+      border-top: 0
+      
+      div
+        box-shadow: inset 0 1cqh 0 0 white(.1)
+      
+      &::after
+        width: calc(100% - 4px)
+        height: calc(100% + 2px)
+        bottom: 0
+        border-top: var(--dotted-w) dotted black
+
+    // this makes it so the side's frontface is on the inside
+    .box-left
+      transform: rotateY(90deg)
+
+    .box-right
+      transform: rotateY(-90deg)

@@ -1,0 +1,487 @@
+ /*--------------------------------------------------------------------
+* $HOME - CUBBY 2
+--------------------------------------------------------------------*/
+
+.cubby2
+  margin-top: 0
+
+  .nestflix
+    .box
+      --box-color: #333
+      --box-font-md: 3.5cqh
+      font-weight: 600
+      color: $pink2
+    .box-front
+      div
+        &::after
+          content: 'Movies within Movies'
+          margin-inline-end: 1.5em
+          font-size: .55em
+          color: $offwhite
+          text-transform: uppercase
+
+  .concerts
+    .box
+      --box-color: $orange
+      --box-radius: 6px
+      font-weight: 600
+      color: black(.7)
+    .box-front
+      div
+        &::after
+          content: ''
+          width: 20px
+          height: 30px
+          background: radial-gradient(circle at 50% 0, black(0) 25%, black(.7) 25%) 50% 0 / 100% calc(50% - 1px),
+                      radial-gradient(circle at 50% 100%, black(0) 25%, black(.7) 25%) 50% 100% / 100% 50%
+          background-repeat: no-repeat
+
+  .david
+    --item-push: -110px
+    .box
+      --box-color: $purple
+      --box-radius: 8px
+      --box-font-md: 2.6cqh
+      font-weight: 500
+      color: $shelf
+    .box-front
+      div
+        &::after
+          content: '★ ★ ★'
+
+  .airports
+    --item-push: -96px
+    .box
+      --box-color: $navy
+      --box-font-md: 4.5cqh
+      font-weight: 600
+      color: darken($navy,20)
+      text-transform: uppercase
+      letter-spacing: 1cqh
+    .box-front
+      div
+        justify-content: center
+
+  .singlediv
+    --item-push: -110px
+    .box
+      --box-color: $offwhite
+      --box-radius: 6px
+      font-weight: 600
+      color: black(.7)
+      text-transform: uppercase
+    .box-front
+      div
+        &::after
+          content: 'CSS'
+          padding: .3em
+          border: 1px solid black(.7)
+          font-weight: 600
+          font-size: .8em
+
+  .topchef
+    --item-push: -85px
+    .box
+      --box-color: $charcoal
+      --box-font-md: 3.5cqh
+      font-weight: 600
+      color: $teal
+    .box-front
+      div
+        &::after
+          content: ''
+          background: radial-gradient(circle, $teal 20%, transparent 21%) 0 0 / 10px 10px
+          background-repeat: space
+          margin-inline-end: 0
+
+  .oss
+    --item-push: -90px
+    .box
+      --box-color: $pink
+      --box-font-md: 2.8cqh
+      font-weight: 600
+      color: darken($purple,10)
+    .box-front
+      div
+        &::after
+          content: '♥'
+          font-size: 1.5em
+          line-height: 0
+          margin-inline-end: .5em
+
+  .usflags
+    --item-push: -80px
+    .box
+      --box-radius: 6px
+      --box-color: $navy
+      --box-font-md: 2.6cqh
+      font-weight: 500
+      color: $offwhite
+    .box-front
+      --stripes: to right
+      div
+        &::after
+          content: ''
+          background-image: repeating-linear-gradient(var(--stripes), $offwhite, $offwhite 20%, $red 20% 40%)
+          background-repeat: no-repeat
+          margin-inline-end: 0
+
+  .foodplace
+    --item-push: -90px
+    .box
+      --box-radius: 10px
+      --box-color: $teal
+      --box-font-md: 3.5cqh
+      font-weight: 600
+      color: $offwhite
+
+  .hollywood
+    .box
+      --box-color: $tan
+      font-weight: 500
+      color: black(.7)
+    .box-front
+      div
+        &::after
+          content: ''
+          aspect-ratio: 1 / 1
+          border-radius: 50%
+          background-color: black(.7)
+          box-shadow: 0 0 0 2px var(--box-color),
+                      0 0 0 4px black(.7)
+
+  .whyaz
+    --item-push: -85px
+    .box
+      --box-radius: 6px
+      --box-color: $red
+      --box-font-md: 5cqh
+      font-weight: 600
+      color: $shelf
+      text-transform: uppercase
+    .box-front
+      div
+        container-type: size
+        &::after
+          content: ''
+          margin-inline-end: 0
+
+  .dusting
+    .box
+      --box-radius: 8px
+      --box-color: $orange
+      --box-font-md: 2.6cqh
+      font-weight: 600
+      color: black(.8)
+    .box-front
+      div
+        justify-content: center
+
+//- LANDSCAPE
+//--------------------------------------
+@container cubby (aspect-ratio > 1/1)
+
+  .cubby2
+    justify-content: space-between
+    
+    & + .shelf .box-top,
+    & > .box-bottom.fallback
+      background-image: $shelfgradient, linear-gradient(to bottom, black(.5) 77%, black(0) 77%)
+
+    & > .box-back
+      .post-it
+        --post-it-right: 33%
+        --post-it-top: 30%
+
+    .container1,
+    .container2
+      width: 48cqw
+      container-type: inline-size
+      justify-content: flex-end
+
+    .container1
+      flex-direction: row-reverse
+
+      .book
+        .box-front
+          border-right: 0
+          &::after
+            left: 0
+            border-right: var(--dotted-w) dotted black
+        // this makes it so the side's frontface is on the inside
+        .box-left
+          transform: rotateY(90deg)
+    
+    .container2
+
+      .book
+        .box-front
+          border-left: 0
+          &::after
+            right: 0
+            border-left: var(--dotted-w) dotted black
+        .box-left
+          --box-color-shade: 60%
+        // this makes it so the side's frontface is on the inside
+        .box-right
+          transform: rotateY(-90deg)
+
+    .nestflix
+      --item-w: 20cqw
+      --item-h: 90cqh
+      --item-max-w: 80px
+      transform-origin: top left
+      transform: translateZ(var(--item-push-z)) rotateZ(-5deg) translateY(1px)
+
+    .concerts
+      --item-w: 14cqw
+      --item-h: 88cqh
+      --item-max-w: 60px
+      transform-origin: top left
+      transform: translateZ(var(--item-push-z)) rotateZ(-4deg) translateY(1px)
+      // shadow on previous book
+      & + .book:hover
+        .box-right
+          background-image: linear-gradient(to left, black 84%, black(0) 84%)
+      & + .book
+        .box-right
+          background-image: linear-gradient(to left, black 86%, black(0) 86%)
+          background-size: 100% 90%
+          background-repeat: no-repeat
+          background-position: center bottom
+      &:hover + .book
+        .box-right
+          background-image: linear-gradient(to left, black 88%, black(0) 88%)
+
+    .david
+      --item-w: 14cqw
+      --item-h: 90cqh
+      --item-max-w: 60px
+
+    .airports
+      --item-w: 16cqw
+      --item-h: 82cqh
+      .box-front
+        background-repeat: no-repeat
+        background-image: linear-gradient($pink, $pink),
+                          linear-gradient($pink, $pink)
+        background-position: 50% 15px, 50% calc(100% - 15px)
+        background-size: 100% 5px
+
+    .singlediv
+      --item-w: 14cqw
+      --item-h: 92cqh
+      --item-max-w: 60px
+
+    .topchef
+      --item-w: 14cqw
+      --item-h: 95cqh
+      --item-max-w: 60px
+      margin-left: 10px
+      box-shadow: -10px 0 0 -5px black
+      .box-front
+        div
+          padding-bottom: 0
+          &::after
+            width: 100%
+            height: 50%
+
+    .oss
+      --item-w: 12cqw
+      --item-h: 90cqh
+      ----item-max-w: 70px
+
+    .usflags
+      --item-w: 14cqw
+      --item-h: 86cqh
+      .box-front
+        --stripes: to right
+        div
+          &::after
+            width: 100%
+            height: 50%
+
+    .foodplace
+      --item-w: 12cqw
+      --item-h: 97cqh
+      --item-max-w: 60px
+
+    .hollywood
+      --item-w: 14cqw
+      --item-h: 91cqh
+      .box-front
+        div
+          &::after
+            width: 20%
+
+    .whyaz
+      --item-w: 14cqw
+      --item-h: 88cqh
+      .box-front
+        div
+          padding-bottom: 0
+          &::after
+            width: 100%
+            height: 70%
+            background: linear-gradient(to right, transparent 45%,
+                                                  $shelf 45% 55%,
+                                                  transparent 55%),
+                        linear-gradient(to bottom, $shelf 10%,
+                                                   transparent 10%)
+            background-size: 10cqw 100%,
+                             100% 10cqw
+            background-repeat: space
+
+    .dusting
+      --item-w: 12cqw
+      --item-h: 90cqh
+      --item-max-w: 60px
+      .box-front
+        background-image: linear-gradient(to top, white(0) 20%,
+                                                  $offwhite 20% 80%,
+                                                  white(0) 80%)
+      .box-right
+        background-image: linear-gradient(to top, white(0) 20%,
+                                                  darken($offwhite,20) 20% 80%,
+                                                  white(0) 80%)
+
+  //- PORTRAIT
+//--------------------------------------
+@container cubby (aspect-ratio \<\= 1/1)
+
+  .cubby2
+    flex-direction: column
+    justify-content: flex-end
+    
+    & + .shelf .box-top,
+    & > .box-bottom.fallback
+      background-image: $shelfgradient, linear-gradient(to bottom, black 80%, black(0) 80%)
+
+    .container1,
+    .container2
+      flex-direction: column
+      justify-content: flex-end
+      align-items: center
+
+    .book
+      .box-top
+        --box-color-shade: 30%
+      .box-bottom
+        border-top: 0
+
+    .nestflix
+      --item-w: 96cqw
+      --item-h: 10cqh
+      // --item-push: -90px
+      margin-left: -3%
+
+    .concerts
+      --item-w: 94cqw
+      --item-h: 7cqh
+      // --item-push: -90px
+      .box-front
+        div
+          &::after
+            transform: rotate(90deg)
+
+    .david
+      --item-w: 99cqw
+      --item-h: 7cqh
+      --item-push: -80px
+
+    .airports
+      --item-w: 90cqw
+      --item-h: 8cqh
+      margin-left: 3%
+      .box
+        --box-font-md: 3.5cqh
+      .box-front
+        background-repeat: no-repeat
+        background-image: linear-gradient($pink, $pink),
+                          linear-gradient($pink, $pink)
+        background-position: 15px 50%, calc(100% - 15px) 50%
+        background-size: 5px 100%
+        div
+          span
+            letter-spacing: 1cqw
+      .box-top
+        background-repeat: no-repeat
+        background-image: linear-gradient(darken($pink,20), darken($pink,20)),
+                          linear-gradient(darken($pink,20), darken($pink,20))
+        background-position: 15px 50%, calc(100% - 15px) 50%
+        background-size: 5px 100%
+
+    .singlediv
+      --item-w: 97cqw
+      --item-h: 7cqh
+      margin-left: -2%
+
+    .topchef
+      --item-w: 99cqw
+      --item-h: 9cqh
+      .box-front
+        div
+          padding-right: 0
+          &::after
+            width: 30%
+            height: 100%
+    .oss
+      --item-w: 96cqw
+      --item-h: 7cqh
+
+    .usflags
+      --item-w: 96cqw
+      --item-h: 8cqh
+      margin-left: -4%
+      .box-front
+        --stripes: to top
+        div
+          &::after
+            width: 40%
+            height: 100%
+
+    .foodplace
+      --item-w: 96cqw
+      --item-h: 8cqh
+
+    .hollywood
+      --item-w: 95cqw
+      --item-h: 7cqh
+      margin-left: 4%
+      .box-front
+        div
+          &::after
+            height: 20%
+
+    .whyaz
+      --item-w: 98cqw
+      --item-h: 9cqh
+      
+      .box-front
+        div
+          padding-right: 0
+
+          &::after
+            width: 70%
+            height: 100%
+            background: linear-gradient(to bottom, transparent 45%,
+                                                   $shelf 45% 55%,
+                                                   transparent 55%),
+                        linear-gradient(to right,  $shelf 10%,
+                                                   transparent 10%)
+            background-size: 100% 13cqh,
+                             13cqh 100%
+            background-repeat: space
+
+    .dusting
+      --item-w: 99cqw
+      --item-h: 7cqh
+      
+      .box-front
+        background-image: linear-gradient(to right, white(0) 20%,
+                                                    $offwhite 20% 80%,
+                                                    white(0) 80%)
+      .box-top
+        background-image: linear-gradient(to right, white(0) 20%,
+                                                    darken($offwhite,20) 20% 80%,
+                                                    white(0) 80%)

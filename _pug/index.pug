@@ -5,19 +5,81 @@ block vars
   - var pageDescription = 'Lynn Fisher is a web designer, CSS developer, and artist from Phoenix, Arizona.'
   - var bodyClass = 'home'
 
-block header
+//- block header
 
-  h1 Lynn <br>Fisher
-    //- span.visually-hidden Lynn Fisher
-    //- include ../_assets/images/headline-lynnfisher2.svg
-  h2 Designer for the Web
+  //- h1 Lynn <br>Fisher
+  //-   //- span.visually-hidden Lynn Fisher
+  //-   //- include ../_assets/images/headline-lynnfisher2.svg
+  //- h2 Designer for the Web
 
 block content
 
-  .container
-    //- small Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam pretium ipsum massa, a malesuada libero dignissim eget. Nunc sed mi auctor, consectetur eros ut, euismod metus. Proin cursus sit amet quam sodales tempor.
-    //- .publish
-    //-   span.version Version 19
-    //-   strong.date December 2025
-    //-   span.location Phoenix, AZ
-    include includes/main-nav
+  .item.shelf.first
+    .box.box-front
+    .box.box-bottom
+  section.item.cubby.cubby1
+    .box.box-front.shadow-bottom
+    .box.box-top.fallback
+    .box.box-bottom.fallback
+    .box.box-back
+      .item.photo
+        div
+    a.item.book.book1(href='/about')
+      .box.box-front
+        div
+          h1 Lynn Fisher
+          span A Web Designer
+      .box.box-right
+      .box.box-left
+      .box.box-top
+    a.item.book.book2(href='#work')
+      .box.box-front
+        div
+          span Collected Works
+      .box.box-right
+      .box.box-left
+      .box.box-top
+    a.item.book.book3(href='/thoughts')
+      .box.box-front
+        div
+          span Thoughts
+      .box.box-right
+      .box.box-left
+      .box.box-top
+      .box.box-bottom
+    a.item.book.book4(href='#archive')
+      .box.box-front
+        div
+          span The Archive
+      .box.box-right
+      .box.box-left
+      .box.box-top
+      .box.box-bottom
+    .container
+      .item.cube
+        .box.box-front
+        .box.box-back
+        .box.box-left
+        .box.box-top
+        .box.box-bottom
+        .box.box-bottom.shadow
+      .item.marquee
+        .box.box-front
+          .message1
+          .message2
+            h2.screenreader Keep the web weird, human, and open
+        .box.box-left
+        .box.box-top
+  #content.item.shelf
+    .box.box-front
+    .box.box-top
+    .box.box-bottom
+  include includes/cubby-work
+  .item.shelf
+    .box.box-front
+    .box.box-top
+    .box.box-bottom
+  include includes/cubby-archive
+  .item.shelf
+    .box.box-front
+    .box.box-top

@@ -1,0 +1,60 @@
+.cubby1
+  .cube
+    --sticker-w: calc((var(--item-w) - 8px - (var(--sticker-m) * 4)) / 3)
+
+    .box-top
+      backface-visibility: visible
+
+    .box-front
+      --sticker-c: $purple
+      box-shadow: inset 0 .4cqh 0 0 white(.1)
+
+      &::before
+        content: ''
+        width: var(--sticker-w)
+        aspect-ratio: 1/ 1
+        position: absolute
+        left: var(--sticker-m)
+        top: var(--sticker-m)
+        background-color: var(--sticker-c)
+        border-radius: 5px
+        box-shadow: calc(var(--sticker-w) + var(--sticker-m)) 0 0 var(--sticker-c),
+                    calc(var(--sticker-w) * 2 + var(--sticker-m) * 2) 0 0 var(--sticker-c),
+                    0 calc(var(--sticker-w) + var(--sticker-m)) 0 var(--sticker-c),
+                    calc(var(--sticker-w) + var(--sticker-m)) calc(var(--sticker-w) + var(--sticker-m)) 0 var(--sticker-c),
+                    calc(var(--sticker-w) * 2 + var(--sticker-m) * 2) calc(var(--sticker-w) + var(--sticker-m)) 0 var(--sticker-c),
+                    0 calc(var(--sticker-w) * 2 + var(--sticker-m) * 2) 0 var(--sticker-c),
+                    calc(var(--sticker-w) + var(--sticker-m)) calc(var(--sticker-w) * 2 + var(--sticker-m) * 2) 0 var(--sticker-c),
+                    calc(var(--sticker-w) * 2 + var(--sticker-m) * 2) calc(var(--sticker-w) * 2 + var(--sticker-m) * 2) 0 var(--sticker-c)
+
+      &::after
+        content: ''
+        width: 100%
+        height: 100%
+        position: absolute
+        left: 0
+        top: 0
+        background-image: linear-gradient(-135deg, white(0) 50%, white(.1) 50%)
+
+    .box-left
+      --sticker-c: darken($orange,20)
+      --item-color-shade: 20%
+      box-shadow: inset 0 .4cqh 0 0 white(.1)
+
+      &::before
+        content: ''
+        width: var(--sticker-w)
+        aspect-ratio: 1/ 1
+        position: absolute
+        left: var(--sticker-m)
+        top: var(--sticker-m)
+        background-color: var(--sticker-c)
+        border-radius: 5px
+        box-shadow: calc(var(--sticker-w) + var(--sticker-m)) 0 0 var(--sticker-c),
+                    calc(var(--sticker-w) * 2 + var(--sticker-m) * 2) 0 0 var(--sticker-c),
+                    0 calc(var(--sticker-w) + var(--sticker-m)) 0 var(--sticker-c),
+                    calc(var(--sticker-w) + var(--sticker-m)) calc(var(--sticker-w) + var(--sticker-m)) 0 var(--sticker-c),
+                    calc(var(--sticker-w) * 2 + var(--sticker-m) * 2) calc(var(--sticker-w) + var(--sticker-m)) 0 var(--sticker-c),
+                    0 calc(var(--sticker-w) * 2 + var(--sticker-m) * 2) 0 var(--sticker-c),
+                    calc(var(--sticker-w) + var(--sticker-m)) calc(var(--sticker-w) * 2 + var(--sticker-m) * 2) 0 var(--sticker-c),
+                    calc(var(--sticker-w) * 2 + var(--sticker-m) * 2) calc(var(--sticker-w) * 2 + var(--sticker-m) * 2) 0 var(--sticker-c)

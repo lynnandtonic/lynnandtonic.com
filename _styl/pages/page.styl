@@ -1,0 +1,392 @@
+ /*--------------------------------------------------------------------
+* $PAGES
+--------------------------------------------------------------------*/
+
+html
+  overflow-x: hidden
+
+body
+  --w: 20.1%
+  --p: 35px
+
+  @media (max-width: 650px)
+    --p: 25px
+
+  @media (max-height: 500px)
+    --p: 25px
+
+  max-width: none
+  padding: 0
+  position: relative
+
+.app,
+p.fallback,
+h2.fallback
+  display: none
+
+footer
+  margin-top: 0
+
+main
+  width: 100%
+  height: 100svh
+  padding: 0 var(--p)
+  overflow: scroll
+  overflow-anchor: auto
+  position: fixed
+  top: 0
+  left: 0
+  container-type: size
+  container-name: cubby
+  scrollbar-gutter: stable
+  background-image: linear-gradient(to left, black 3px, $shelf 3px 5px, $rail 5px),
+                    linear-gradient(to right, black 3px, $shelf 3px 5px, $rail 5px),
+                    linear-gradient(to right, darken($shelf,15) 50%, darken($shelf,30) 50%)
+  background-color: $green
+  background-position: 0 0,
+                       100% 0,
+                       0 0
+  background-size: var(--p) 100%,
+                   var(--p) 100%,
+                   100% 100%
+  background-repeat: no-repeat
+
+  @media (prefers-reduced-motion: no-preference)
+    @supports (animation-timeline: view())
+      perspective: 700px
+      perspective-origin: center center
+  
+  &.has-scrollbar-gutter
+    background-position: 0 0,
+                         calc(100% - var(--gutter-w)) 0,
+                         0 0
+  
+  @media (prefers-reduced-motion: no-preference)
+    scroll-behavior: smooth
+
+.item
+  --item-w: 60px
+  --item-h: 90cqh
+  --item-max-w: none
+  --item-push: -80px
+  --item-push-hover: calc(var(--item-push) + 7px)
+  --item-push-z: var(--item-push)
+  width: var(--item-w)
+  height: var(--item-h)
+  max-width: var(--item-max-w)
+  position: relative
+  display: block
+  transform-style: preserve-3d
+  transform: translateZ(var(--item-push-z))
+  // pointer-events: auto
+
+  @media screen and (min-width: $bp-lg)
+    max-width: calc(var(--item-max-w) * 2)
+
+.box
+  width: 100%
+  height: 100%
+  --box-d: 400px
+  --box-color: $tan
+  --box-color-shade: 0%
+  --box-radius: 4px
+  --box-font-sm: 10px
+  --box-font-md: 3cqh
+  --box-font-lg: 30px
+  position: absolute
+  background-color: unquote("color-mix(in srgb, var(--box-color), black var(--box-color-shade))")
+  border: 3px solid black
+  border-radius: var(--box-radius)
+  font-size: clamp(var(--box-font-sm), var(--box-font-md), var(--box-font-lg))
+  backface-visibility: hidden
+
+  @media screen and (min-width: $bp-lg)
+    border-radius: calc(var(--box-radius) * 2)
+
+.box-left
+  --box-color-shade: 30%
+  width: var(--box-d)
+  height: 100%
+  top: 0
+  left: 0
+  transform: rotateY(-90deg) translateX(-100%)
+  transform-origin: 0 50%
+  border-left-width: 8px
+  border-right: 0
+
+.box-right
+  --box-color-shade: 30%
+  width: var(--box-d)
+  height: 100%
+  right: 0
+  top: 0
+  border-right-width: 8px
+  border-left: 0
+  transform: rotateY(90deg) translateX(100%)
+  transform-origin: 100% 50%
+
+.box-top
+  --box-color-shade: 20%
+  width: 100%
+  top: 0
+  height: var(--box-d)
+  border-bottom: 0
+  border-top-width: 5px
+  transform: rotateX(90deg) translateY(-100%)
+  transform-origin: 50% 0
+
+.box-bottom
+  --box-color-shade: 90%
+  width: 100%
+  height: var(--box-d)
+  bottom: 0
+  border-top: 0
+  border-bottom-width: 10px
+  transform: rotateX(-90deg) translateY(100%)
+  transform-origin: 50% 100%
+
+.box-back
+  --box-color-shade: 90%
+  width: 100%
+  height: 100%
+  display: block
+  transform: translateZ(calc(var(--box-d) * -1))
+
+.box-front
+  width: 100%
+  height: 100%
+  transform-style: preserve-3d
+
+// --- shelf rail
+$shelfgradient = linear-gradient(to top, white(.3) 2%, white(0) 2%)
+
+.shelf
+  --item-w: 100%
+  --item-h: var(--p)
+  --item-push: 0
+  z-index: 0
+  .box
+    --box-radius: 0
+  .box-front
+    --box-color: $rail
+    background-image: linear-gradient(to right, black 5px,
+                                                black(0) 5px calc(100% - 10px),
+                                                black 10px)
+    border-left: 0
+    border-right: 0
+    border-top: 0
+  .box-top
+    --box-color: $shelf
+    --box-color-shade: 0%
+    background-image: $shelfgradient
+    border-width: 6px
+    border-top-width: 10px
+  .box-bottom
+    --box-color: $shelf
+    --box-color-shade: 60%
+    border-width: 6px
+    border-bottom-width: 10px
+
+  .box-top,
+  .box-bottom
+    display: none
+    @media (prefers-reduced-motion: no-preference)
+      @supports (animation-timeline: view())
+        display: block
+
+  &:not(:first-child)
+    .box-front
+      &::after
+        content: ''
+        width: 100%
+        height: 0
+        position: absolute
+        top: 0
+        left: 50%
+        transform: translateX(-50%)
+        display: block
+        background: transparent
+        border-bottom: var(--dotted-w) dotted black
+        z-index: 10
+
+        @media (prefers-reduced-motion: no-preference)
+          @supports (animation-timeline: view())
+            top: -1px
+
+  &:last-child
+    .box-front
+      border-bottom: 0
+
+// --- cubby container
+.cubby
+  --item-w: 100%
+  --item-h: calc(100svh - var(--p) * 2)
+  --item-push: 0
+  position: relative
+  display: flex
+  z-index: 1
+  container-type: size
+  pointer-events: none
+  scroll-margin-top: var(--p)
+  perspective: 700px
+  perspective-origin: 50% 50%
+
+  @media (prefers-reduced-motion: no-preference)
+    @supports (animation-timeline: view())
+      perspective: none
+      animation: cubbyZ linear both
+      animation-timeline: view()
+
+  .has-scrollbar-gutter &
+    --item-h: calc(100svh - var(--p) * 2 - var(--gutter-w))
+
+  .container
+    display: flex
+    align-items: flex-end
+    transform-style: preserve-3d
+
+  & > .box-top.fallback
+    --box-color: $shelf
+    --box-color-shade: 60%
+    border-top: 0
+    border-bottom: 10px solid black
+    transform: rotateX(-90deg)
+
+  & > .box-bottom.fallback
+    --box-color: $shelf
+    --box-color-shade: 0%
+    transform: rotateX(90deg)
+    background-image: $shelfgradient
+    border-bottom: 0
+    border-top: 10px solid black
+
+  & > .box.fallback
+    display: block
+    @media (prefers-reduced-motion: no-preference)
+      @supports (animation-timeline: view())
+        display: none
+
+  & > .box-back
+    --box-color: $green
+    --box-color-shade: 0%
+    --box-radius: 0
+    border-top: 0
+    border-bottom: 0
+    z-index: 10
+  & > .shadow-top
+    --box-radius: 0
+    --box-color: black
+    --box-color-shade: 0%
+    display: block
+    height: 100%
+    transform-origin: 50% 0
+    opacity: 0
+    @media (prefers-reduced-motion: no-preference)
+      @supports (animation-timeline: view())
+        animation: cubbyShadowTop linear both
+        animation-timeline: view()
+  & > .shadow-bottom
+    --box-radius: 0
+    --box-color: black
+    --box-color-shade: 0%
+    display: block
+    height: 100%
+    transform-origin: 50% 100%
+    transform: rotateX(90deg)
+    opacity: 0
+    @media (prefers-reduced-motion: no-preference)
+      @supports (animation-timeline: view())
+        animation: cubbyShadowBottom linear both
+        animation-timeline: view()
+
+  & > .book
+    z-index: 5
+
+  & > .container
+    transform-style: preserve-3d
+
+@keyframes cubbyZ
+  0%, 25%
+    z-index: -1
+  25.1%, 74%
+    z-index 1
+  74.1%, 100%
+    z-index -3
+
+@keyframes cubbyShadowTop
+  0%
+    transform: rotateX(-20deg)
+    opacity: .7
+  50%, 100%
+    transform: rotateX(-89.9deg)
+    opacity: 0
+
+@keyframes cubbyShadowBottom
+  0%, 75%
+    transform: rotateX(90deg)
+    opacity: 0
+  100%
+    transform: rotateX(50deg)
+    opacity: .3
+
+
+//- LANDSCAPE
+//--------------------------------------
+
+@container cubby (aspect-ratio > 1/1)
+
+  .cubby,
+  .shelf,
+  .item
+    --dotted-w: 4px
+
+  .cubby
+    align-items: flex-end
+    justify-content: flex-start
+    // Safari fix so sorry
+    // this seems to work fine in the portrait layout I dunno
+    @supports (hanging-punctuation: first) and (font: -apple-system-body) and (-webkit-appearance: none)
+      & > .shadow-top,
+      & > .shadow-bottom
+        display: none
+
+  .container
+    gap: 1px
+
+  .box
+    @media screen and (min-width: $bp-lg)
+      --box-font-lg: 60px
+
+  .box-left
+    --box-color-shade: 30%
+  .box-right
+    --box-color-shade: 30%
+  .box-top
+    --box-color-shade: 50%
+  .box-bottom
+    --box-color-shade: 80%
+
+
+//- PORTRAIT
+//--------------------------------------
+
+@container cubby (aspect-ratio \<\= 1/1)
+
+  .cubby,
+  .shelf,
+  .item
+    --dotted-w: 3px
+
+  .cubby
+    flex-direction: column-reverse
+    align-items: center
+    justify-content: flex-start
+
+  .box-left
+    --box-color-shade: 100%
+  .box-right
+    --box-color-shade: 100%
+  .box-top
+    --box-color-shade: 40%
+  .box-bottom
+    --box-color-shade: 80%

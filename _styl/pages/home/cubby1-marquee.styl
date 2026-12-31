@@ -1,0 +1,319 @@
+.cubby1
+  .marquee
+    container-type: size
+    container-name: marquee
+
+    @container marquee (aspect-ratio > 1.6/1)
+      .box-front
+        --dot: 2.5cqh
+    @container marquee (aspect-ratio \<\= 1.6/1)
+      .box-front
+        --dot: 1.5cqw
+
+    .box-front
+      --dot-c: $shelf
+      --dot-full: 115
+      background-color: $charcoal
+      background-image: radial-gradient(circle, $shelf 50%, black(0) 50%),
+                        radial-gradient(circle, $shelf 50%, black(0) 50%),
+                        radial-gradient(circle, black(.7) 50%, black(0) 50%)
+      background-position: 50% calc(50% - var(--dot) * 12),
+                           50% calc(50% + var(--dot) * 12),
+                           50% 50%
+      background-repeat: repeat-x,
+                         repeat-x,
+                         repeat
+      background-size: var(--dot) var(--dot)
+      border: 3px solid black
+      box-shadow: inset 0 2cqh 0 0 white(.05),
+                  inset 0 0 0 2vh $brown,
+                  inset 0 0 0 3vh black
+      // overflow: hidden
+      transform-style: preserve-3d
+      transform: translateZ(1px)
+
+      .message1
+        content: ''
+        width: calc(var(--dot) * 46 + var(--dot))
+        height: calc(var(--dot) * 5)
+        display: block
+        position: absolute
+        left: 50%
+        top: 50%
+        transform: translate(-50%,calc(-50% - var(--dot) * 4))
+        background: radial-gradient(circle, var(--dot-c) 50%, black(0) 50%) repeat-y  0 0, // K
+                    radial-gradient(circle, var(--dot-c) 50%, black(0) 50%) no-repeat calc(var(--dot) * 1) calc(var(--dot) * 2),
+                    radial-gradient(circle, var(--dot-c) 50%, black(0) 50%) no-repeat calc(var(--dot) * 2) calc(var(--dot) * 2),
+                    radial-gradient(circle, var(--dot-c) 50%, black(0) 50%) no-repeat calc(var(--dot) * 3) 0,
+                    radial-gradient(circle, var(--dot-c) 50%, black(0) 50%) no-repeat calc(var(--dot) * 3) calc(var(--dot) * 1),
+                    radial-gradient(circle, var(--dot-c) 50%, black(0) 50%) no-repeat calc(var(--dot) * 3) calc(var(--dot) * 3),
+                    radial-gradient(circle, var(--dot-c) 50%, black(0) 50%) no-repeat calc(var(--dot) * 3) calc(var(--dot) * 4),
+                    radial-gradient(circle, var(--dot-c) 50%, black(0) 50%) repeat-y  calc(var(--dot) * 5) 0, // E
+                    radial-gradient(circle, var(--dot-c) 50%, black(0) 50%) no-repeat calc(var(--dot) * 6) 0,
+                    radial-gradient(circle, var(--dot-c) 50%, black(0) 50%) no-repeat calc(var(--dot) * 6) calc(var(--dot) * 2),
+                    radial-gradient(circle, var(--dot-c) 50%, black(0) 50%) no-repeat calc(var(--dot) * 6) calc(var(--dot) * 4),
+                    radial-gradient(circle, var(--dot-c) 50%, black(0) 50%) no-repeat calc(var(--dot) * 7) 0,
+                    radial-gradient(circle, var(--dot-c) 50%, black(0) 50%) no-repeat calc(var(--dot) * 7) calc(var(--dot) * 2),
+                    radial-gradient(circle, var(--dot-c) 50%, black(0) 50%) no-repeat calc(var(--dot) * 7) calc(var(--dot) * 4),
+                    radial-gradient(circle, var(--dot-c) 50%, black(0) 50%) repeat-y  calc(var(--dot) * 9) 0, // E
+                    radial-gradient(circle, var(--dot-c) 50%, black(0) 50%) no-repeat calc(var(--dot) * 10) 0,
+                    radial-gradient(circle, var(--dot-c) 50%, black(0) 50%) no-repeat calc(var(--dot) * 10) calc(var(--dot) * 2),
+                    radial-gradient(circle, var(--dot-c) 50%, black(0) 50%) no-repeat calc(var(--dot) * 10) calc(var(--dot) * 4),
+                    radial-gradient(circle, var(--dot-c) 50%, black(0) 50%) no-repeat calc(var(--dot) * 11) 0,
+                    radial-gradient(circle, var(--dot-c) 50%, black(0) 50%) no-repeat calc(var(--dot) * 11) calc(var(--dot) * 2),
+                    radial-gradient(circle, var(--dot-c) 50%, black(0) 50%) no-repeat calc(var(--dot) * 11) calc(var(--dot) * 4),
+                    radial-gradient(circle, var(--dot-c) 50%, black(0) 50%) repeat-y  calc(var(--dot) * 13) 0, // P
+                    radial-gradient(circle, var(--dot-c) 50%, black(0) 50%) no-repeat calc(var(--dot) * 14) 0,
+                    radial-gradient(circle, var(--dot-c) 50%, black(0) 50%) no-repeat calc(var(--dot) * 14) calc(var(--dot) * 2),
+                    radial-gradient(circle, var(--dot-c) 50%, black(0) 50%) no-repeat calc(var(--dot) * 15) 0,
+                    radial-gradient(circle, var(--dot-c) 50%, black(0) 50%) no-repeat calc(var(--dot) * 15) calc(var(--dot) * 2),
+                    radial-gradient(circle, var(--dot-c) 50%, black(0) 50%) no-repeat calc(var(--dot) * 16) calc(var(--dot) * 1),
+                    radial-gradient(circle, var(--dot-c) 50%, black(0) 50%) no-repeat calc(var(--dot) * 19) 0, // T
+                    radial-gradient(circle, var(--dot-c) 50%, black(0) 50%) repeat-y  calc(var(--dot) * 20) 0,
+                    radial-gradient(circle, var(--dot-c) 50%, black(0) 50%) no-repeat calc(var(--dot) * 21) 0,
+                    radial-gradient(circle, var(--dot-c) 50%, black(0) 50%) repeat-y  calc(var(--dot) * 23) 0, // H
+                    radial-gradient(circle, var(--dot-c) 50%, black(0) 50%) no-repeat calc(var(--dot) * 24) calc(var(--dot) * 2),
+                    radial-gradient(circle, var(--dot-c) 50%, black(0) 50%) repeat-y  calc(var(--dot) * 25) 0,
+                    radial-gradient(circle, var(--dot-c) 50%, black(0) 50%) repeat-y  calc(var(--dot) * 27) 0, // E
+                    radial-gradient(circle, var(--dot-c) 50%, black(0) 50%) no-repeat calc(var(--dot) * 28) 0,
+                    radial-gradient(circle, var(--dot-c) 50%, black(0) 50%) no-repeat calc(var(--dot) * 28) calc(var(--dot) * 2),
+                    radial-gradient(circle, var(--dot-c) 50%, black(0) 50%) no-repeat calc(var(--dot) * 28) calc(var(--dot) * 4),
+                    radial-gradient(circle, var(--dot-c) 50%, black(0) 50%) no-repeat calc(var(--dot) * 29) 0,
+                    radial-gradient(circle, var(--dot-c) 50%, black(0) 50%) no-repeat calc(var(--dot) * 29) calc(var(--dot) * 2),
+                    radial-gradient(circle, var(--dot-c) 50%, black(0) 50%) no-repeat calc(var(--dot) * 29) calc(var(--dot) * 4),
+                    radial-gradient(circle, var(--dot-c) 50%, black(0) 50%) no-repeat calc(var(--dot) * 33) 0,  //W
+                    radial-gradient(circle, var(--dot-c) 50%, black(0) 50%) no-repeat calc(var(--dot) * 33) calc(var(--dot) * 1),
+                    radial-gradient(circle, var(--dot-c) 50%, black(0) 50%) no-repeat calc(var(--dot) * 33) calc(var(--dot) * 2),
+                    radial-gradient(circle, var(--dot-c) 50%, black(0) 50%) no-repeat calc(var(--dot) * 33) calc(var(--dot) * 3),
+                    radial-gradient(circle, var(--dot-c) 50%, black(0) 50%) no-repeat calc(var(--dot) * 34) calc(var(--dot) * 4),
+                    radial-gradient(circle, var(--dot-c) 50%, black(0) 50%) no-repeat calc(var(--dot) * 35) 0,
+                    radial-gradient(circle, var(--dot-c) 50%, black(0) 50%) no-repeat calc(var(--dot) * 35) calc(var(--dot) * 1),
+                    radial-gradient(circle, var(--dot-c) 50%, black(0) 50%) no-repeat calc(var(--dot) * 35) calc(var(--dot) * 2),
+                    radial-gradient(circle, var(--dot-c) 50%, black(0) 50%) no-repeat calc(var(--dot) * 35) calc(var(--dot) * 3),
+                    radial-gradient(circle, var(--dot-c) 50%, black(0) 50%) no-repeat calc(var(--dot) * 36) calc(var(--dot) * 4),
+                    radial-gradient(circle, var(--dot-c) 50%, black(0) 50%) no-repeat calc(var(--dot) * 37) 0,
+                    radial-gradient(circle, var(--dot-c) 50%, black(0) 50%) no-repeat calc(var(--dot) * 37) calc(var(--dot) * 1),
+                    radial-gradient(circle, var(--dot-c) 50%, black(0) 50%) no-repeat calc(var(--dot) * 37) calc(var(--dot) * 2),
+                    radial-gradient(circle, var(--dot-c) 50%, black(0) 50%) no-repeat calc(var(--dot) * 37) calc(var(--dot) * 3),
+                    radial-gradient(circle, var(--dot-c) 50%, black(0) 50%) repeat-y  calc(var(--dot) * 39) 0, // E
+                    radial-gradient(circle, var(--dot-c) 50%, black(0) 50%) no-repeat calc(var(--dot) * 40) 0,
+                    radial-gradient(circle, var(--dot-c) 50%, black(0) 50%) no-repeat calc(var(--dot) * 40) calc(var(--dot) * 2),
+                    radial-gradient(circle, var(--dot-c) 50%, black(0) 50%) no-repeat calc(var(--dot) * 40) calc(var(--dot) * 4),
+                    radial-gradient(circle, var(--dot-c) 50%, black(0) 50%) no-repeat calc(var(--dot) * 41) 0,
+                    radial-gradient(circle, var(--dot-c) 50%, black(0) 50%) no-repeat calc(var(--dot) * 41) calc(var(--dot) * 2),
+                    radial-gradient(circle, var(--dot-c) 50%, black(0) 50%) no-repeat calc(var(--dot) * 41) calc(var(--dot) * 4),
+                    radial-gradient(circle, var(--dot-c) 50%, black(0) 50%) repeat-y  calc(var(--dot) * 43) 0, // B
+                    radial-gradient(circle, var(--dot-c) 50%, black(0) 50%) no-repeat calc(var(--dot) * 44) 0,
+                    radial-gradient(circle, var(--dot-c) 50%, black(0) 50%) no-repeat calc(var(--dot) * 44) calc(var(--dot) * 2),
+                    radial-gradient(circle, var(--dot-c) 50%, black(0) 50%) no-repeat calc(var(--dot) * 44) calc(var(--dot) * 4),
+                    radial-gradient(circle, var(--dot-c) 50%, black(0) 50%) no-repeat calc(var(--dot) * 45) 0,
+                    radial-gradient(circle, var(--dot-c) 50%, black(0) 50%) no-repeat calc(var(--dot) * 45) calc(var(--dot) * 2),
+                    radial-gradient(circle, var(--dot-c) 50%, black(0) 50%) no-repeat calc(var(--dot) * 45) calc(var(--dot) * 4),
+                    radial-gradient(circle, var(--dot-c) 50%, black(0) 50%) no-repeat calc(var(--dot) * 46) calc(var(--dot) * 1),
+                    radial-gradient(circle, var(--dot-c) 50%, black(0) 50%) no-repeat calc(var(--dot) * 46) calc(var(--dot) * 3)
+        background-size: var(--dot) var(--dot)
+        // background-color: blue
+
+      .message2
+        width: 100%
+        height: calc(var(--dot) * 5)
+        display: block
+        position: absolute
+        left: 0
+        top: 50%
+        transform: translate(0,calc(-50% + var(--dot) * 4))
+        overflow: hidden
+        z-index: 2
+
+        &::before
+          content: ''
+          width: calc(var(--dot) * 46 + var(--dot))
+          height: calc(var(--dot) * 15)
+          display: block
+          position: absolute
+          left: 50%
+          top: 0
+          transform: translate(-50%, 0)
+          background: radial-gradient(circle, var(--dot-c) 50%, black(0) 50%) calc(50% - var(--dot) * 10) 0, // W
+                      radial-gradient(circle, var(--dot-c) 50%, black(0) 50%) calc(50% - var(--dot) * 10) calc(var(--dot) * 1),
+                      radial-gradient(circle, var(--dot-c) 50%, black(0) 50%) calc(50% - var(--dot) * 10) calc(var(--dot) * 2),
+                      radial-gradient(circle, var(--dot-c) 50%, black(0) 50%) calc(50% - var(--dot) * 10) calc(var(--dot) * 3),
+                      radial-gradient(circle, var(--dot-c) 50%, black(0) 50%) calc(50% - var(--dot) * 9) calc(var(--dot) * 4),
+                      radial-gradient(circle, var(--dot-c) 50%, black(0) 50%) calc(50% - var(--dot) * 8) 0, 
+                      radial-gradient(circle, var(--dot-c) 50%, black(0) 50%) calc(50% - var(--dot) * 8) calc(var(--dot) * 1),
+                      radial-gradient(circle, var(--dot-c) 50%, black(0) 50%) calc(50% - var(--dot) * 8) calc(var(--dot) * 2),
+                      radial-gradient(circle, var(--dot-c) 50%, black(0) 50%) calc(50% - var(--dot) * 8) calc(var(--dot) * 3),
+                      radial-gradient(circle, var(--dot-c) 50%, black(0) 50%) calc(50% - var(--dot) * 7) calc(var(--dot) * 4), 
+                      radial-gradient(circle, var(--dot-c) 50%, black(0) 50%) calc(50% - var(--dot) * 6) 0, 
+                      radial-gradient(circle, var(--dot-c) 50%, black(0) 50%) calc(50% - var(--dot) * 6) calc(var(--dot) * 1),
+                      radial-gradient(circle, var(--dot-c) 50%, black(0) 50%) calc(50% - var(--dot) * 6) calc(var(--dot) * 2),
+                      radial-gradient(circle, var(--dot-c) 50%, black(0) 50%) calc(50% - var(--dot) * 6) calc(var(--dot) * 3),
+                      radial-gradient(circle, var(--dot-c) 50%, black(0) 50%) calc(50% - var(--dot) * 4) 0, // E
+                      radial-gradient(circle, var(--dot-c) 50%, black(0) 50%) calc(50% - var(--dot) * 4) calc(var(--dot) * 1),
+                      radial-gradient(circle, var(--dot-c) 50%, black(0) 50%) calc(50% - var(--dot) * 4) calc(var(--dot) * 2),
+                      radial-gradient(circle, var(--dot-c) 50%, black(0) 50%) calc(50% - var(--dot) * 4) calc(var(--dot) * 3),
+                      radial-gradient(circle, var(--dot-c) 50%, black(0) 50%) calc(50% - var(--dot) * 4) calc(var(--dot) * 4),
+                      radial-gradient(circle, var(--dot-c) 50%, black(0) 50%) calc(50% - var(--dot) * 3) 0,
+                      radial-gradient(circle, var(--dot-c) 50%, black(0) 50%) calc(50% - var(--dot) * 3) calc(var(--dot) * 2),
+                      radial-gradient(circle, var(--dot-c) 50%, black(0) 50%) calc(50% - var(--dot) * 3) calc(var(--dot) * 4),
+                      radial-gradient(circle, var(--dot-c) 50%, black(0) 50%) calc(50% - var(--dot) * 2) 0,
+                      radial-gradient(circle, var(--dot-c) 50%, black(0) 50%) calc(50% - var(--dot) * 2) calc(var(--dot) * 2),
+                      radial-gradient(circle, var(--dot-c) 50%, black(0) 50%) calc(50% - var(--dot) * 2) calc(var(--dot) * 4),
+                      radial-gradient(circle, var(--dot-c) 50%, black(0) 50%) 50% 0, // I
+                      radial-gradient(circle, var(--dot-c) 50%, black(0) 50%) 50% calc(var(--dot) * 1),
+                      radial-gradient(circle, var(--dot-c) 50%, black(0) 50%) 50% calc(var(--dot) * 2),
+                      radial-gradient(circle, var(--dot-c) 50%, black(0) 50%) 50% calc(var(--dot) * 3),
+                      radial-gradient(circle, var(--dot-c) 50%, black(0) 50%) 50% calc(var(--dot) * 4),
+                      radial-gradient(circle, var(--dot-c) 50%, black(0) 50%) calc(50% + var(--dot) * 2) 0, // R
+                      radial-gradient(circle, var(--dot-c) 50%, black(0) 50%) calc(50% + var(--dot) * 2) calc(var(--dot) * 1),
+                      radial-gradient(circle, var(--dot-c) 50%, black(0) 50%) calc(50% + var(--dot) * 2) calc(var(--dot) * 2),
+                      radial-gradient(circle, var(--dot-c) 50%, black(0) 50%) calc(50% + var(--dot) * 2) calc(var(--dot) * 3),
+                      radial-gradient(circle, var(--dot-c) 50%, black(0) 50%) calc(50% + var(--dot) * 2) calc(var(--dot) * 4),
+                      radial-gradient(circle, var(--dot-c) 50%, black(0) 50%) calc(50% + var(--dot) * 3) 0,
+                      radial-gradient(circle, var(--dot-c) 50%, black(0) 50%) calc(50% + var(--dot) * 3) calc(var(--dot) * 2),
+                      radial-gradient(circle, var(--dot-c) 50%, black(0) 50%) calc(50% + var(--dot) * 4) 0,
+                      radial-gradient(circle, var(--dot-c) 50%, black(0) 50%) calc(50% + var(--dot) * 4) calc(var(--dot) * 2),
+                      radial-gradient(circle, var(--dot-c) 50%, black(0) 50%) calc(50% + var(--dot) * 5) calc(var(--dot) * 1),
+                      radial-gradient(circle, var(--dot-c) 50%, black(0) 50%) calc(50% + var(--dot) * 5) calc(var(--dot) * 3),
+                      radial-gradient(circle, var(--dot-c) 50%, black(0) 50%) calc(50% + var(--dot) * 5) calc(var(--dot) * 4),
+                      radial-gradient(circle, var(--dot-c) 50%, black(0) 50%) calc(50% + var(--dot) * 7) 0, // D
+                      radial-gradient(circle, var(--dot-c) 50%, black(0) 50%) calc(50% + var(--dot) * 7) calc(var(--dot) * 1),
+                      radial-gradient(circle, var(--dot-c) 50%, black(0) 50%) calc(50% + var(--dot) * 7) calc(var(--dot) * 2),
+                      radial-gradient(circle, var(--dot-c) 50%, black(0) 50%) calc(50% + var(--dot) * 7) calc(var(--dot) * 3),
+                      radial-gradient(circle, var(--dot-c) 50%, black(0) 50%) calc(50% + var(--dot) * 7) calc(var(--dot) * 4),
+                      radial-gradient(circle, var(--dot-c) 50%, black(0) 50%) calc(50% + var(--dot) * 8) 0,
+                      radial-gradient(circle, var(--dot-c) 50%, black(0) 50%) calc(50% + var(--dot) * 8) calc(var(--dot) * 4),
+                      radial-gradient(circle, var(--dot-c) 50%, black(0) 50%) calc(50% + var(--dot) * 9) 0,
+                      radial-gradient(circle, var(--dot-c) 50%, black(0) 50%) calc(50% + var(--dot) * 9) calc(var(--dot) * 4),
+                      radial-gradient(circle, var(--dot-c) 50%, black(0) 50%) calc(50% + var(--dot) * 10) calc(var(--dot) * 1),
+                      radial-gradient(circle, var(--dot-c) 50%, black(0) 50%) calc(50% + var(--dot) * 10) calc(var(--dot) * 2),
+                      radial-gradient(circle, var(--dot-c) 50%, black(0) 50%) calc(50% + var(--dot) * 10) calc(var(--dot) * 3),
+                      radial-gradient(circle, var(--dot-c) 50%, black(0) 50%) calc(50% - var(--dot) * 12) calc(var(--dot) * 5), // H
+                      radial-gradient(circle, var(--dot-c) 50%, black(0) 50%) calc(50% - var(--dot) * 12) calc(var(--dot) * 6),
+                      radial-gradient(circle, var(--dot-c) 50%, black(0) 50%) calc(50% - var(--dot) * 12) calc(var(--dot) * 7),
+                      radial-gradient(circle, var(--dot-c) 50%, black(0) 50%) calc(50% - var(--dot) * 12) calc(var(--dot) * 8),
+                      radial-gradient(circle, var(--dot-c) 50%, black(0) 50%) calc(50% - var(--dot) * 12) calc(var(--dot) * 9),
+                      radial-gradient(circle, var(--dot-c) 50%, black(0) 50%) calc(50% - var(--dot) * 11) calc(var(--dot) * 7),
+                      radial-gradient(circle, var(--dot-c) 50%, black(0) 50%) calc(50% - var(--dot) * 10) calc(var(--dot) * 7),
+                      radial-gradient(circle, var(--dot-c) 50%, black(0) 50%) calc(50% - var(--dot) * 9) calc(var(--dot) * 5),
+                      radial-gradient(circle, var(--dot-c) 50%, black(0) 50%) calc(50% - var(--dot) * 9) calc(var(--dot) * 6),
+                      radial-gradient(circle, var(--dot-c) 50%, black(0) 50%) calc(50% - var(--dot) * 9) calc(var(--dot) * 7),
+                      radial-gradient(circle, var(--dot-c) 50%, black(0) 50%) calc(50% - var(--dot) * 9) calc(var(--dot) * 8),
+                      radial-gradient(circle, var(--dot-c) 50%, black(0) 50%) calc(50% - var(--dot) * 9) calc(var(--dot) * 9),
+                      radial-gradient(circle, var(--dot-c) 50%, black(0) 50%) calc(50% - var(--dot) * 7) calc(var(--dot) * 5), // U
+                      radial-gradient(circle, var(--dot-c) 50%, black(0) 50%) calc(50% - var(--dot) * 7) calc(var(--dot) * 6),
+                      radial-gradient(circle, var(--dot-c) 50%, black(0) 50%) calc(50% - var(--dot) * 7) calc(var(--dot) * 7),
+                      radial-gradient(circle, var(--dot-c) 50%, black(0) 50%) calc(50% - var(--dot) * 7) calc(var(--dot) * 8),
+                      radial-gradient(circle, var(--dot-c) 50%, black(0) 50%) calc(50% - var(--dot) * 6) calc(var(--dot) * 9),
+                      radial-gradient(circle, var(--dot-c) 50%, black(0) 50%) calc(50% - var(--dot) * 5) calc(var(--dot) * 9),
+                      radial-gradient(circle, var(--dot-c) 50%, black(0) 50%) calc(50% - var(--dot) * 4) calc(var(--dot) * 5),
+                      radial-gradient(circle, var(--dot-c) 50%, black(0) 50%) calc(50% - var(--dot) * 4) calc(var(--dot) * 6),
+                      radial-gradient(circle, var(--dot-c) 50%, black(0) 50%) calc(50% - var(--dot) * 4) calc(var(--dot) * 7),
+                      radial-gradient(circle, var(--dot-c) 50%, black(0) 50%) calc(50% - var(--dot) * 4) calc(var(--dot) * 8),
+                      radial-gradient(circle, var(--dot-c) 50%, black(0) 50%) calc(50% - var(--dot) * 2) calc(var(--dot) * 6), // M
+                      radial-gradient(circle, var(--dot-c) 50%, black(0) 50%) calc(50% - var(--dot) * 2) calc(var(--dot) * 7),
+                      radial-gradient(circle, var(--dot-c) 50%, black(0) 50%) calc(50% - var(--dot) * 2) calc(var(--dot) * 8),
+                      radial-gradient(circle, var(--dot-c) 50%, black(0) 50%) calc(50% - var(--dot) * 2) calc(var(--dot) * 9),
+                      radial-gradient(circle, var(--dot-c) 50%, black(0) 50%) calc(50% - var(--dot) * 1) calc(var(--dot) * 5),
+                      radial-gradient(circle, var(--dot-c) 50%, black(0) 50%) 50% calc(var(--dot) * 6),
+                      radial-gradient(circle, var(--dot-c) 50%, black(0) 50%) 50% calc(var(--dot) * 7),
+                      radial-gradient(circle, var(--dot-c) 50%, black(0) 50%) 50% calc(var(--dot) * 8),
+                      radial-gradient(circle, var(--dot-c) 50%, black(0) 50%) 50% calc(var(--dot) * 9),
+                      radial-gradient(circle, var(--dot-c) 50%, black(0) 50%) calc(50% + var(--dot) * 1) calc(var(--dot) * 5),
+                      radial-gradient(circle, var(--dot-c) 50%, black(0) 50%) calc(50% + var(--dot) * 2) calc(var(--dot) * 6),
+                      radial-gradient(circle, var(--dot-c) 50%, black(0) 50%) calc(50% + var(--dot) * 2) calc(var(--dot) * 7),
+                      radial-gradient(circle, var(--dot-c) 50%, black(0) 50%) calc(50% + var(--dot) * 2) calc(var(--dot) * 8),
+                      radial-gradient(circle, var(--dot-c) 50%, black(0) 50%) calc(50% + var(--dot) * 2) calc(var(--dot) * 9),
+                      radial-gradient(circle, var(--dot-c) 50%, black(0) 50%) calc(50% + var(--dot) * 4) calc(var(--dot) * 6), // A
+                      radial-gradient(circle, var(--dot-c) 50%, black(0) 50%) calc(50% + var(--dot) * 4) calc(var(--dot) * 7),
+                      radial-gradient(circle, var(--dot-c) 50%, black(0) 50%) calc(50% + var(--dot) * 4) calc(var(--dot) * 8),
+                      radial-gradient(circle, var(--dot-c) 50%, black(0) 50%) calc(50% + var(--dot) * 4) calc(var(--dot) * 9),
+                      radial-gradient(circle, var(--dot-c) 50%, black(0) 50%) calc(50% + var(--dot) * 5) calc(var(--dot) * 5),
+                      radial-gradient(circle, var(--dot-c) 50%, black(0) 50%) calc(50% + var(--dot) * 5) calc(var(--dot) * 7),
+                      radial-gradient(circle, var(--dot-c) 50%, black(0) 50%) calc(50% + var(--dot) * 6) calc(var(--dot) * 5),
+                      radial-gradient(circle, var(--dot-c) 50%, black(0) 50%) calc(50% + var(--dot) * 6) calc(var(--dot) * 7),
+                      radial-gradient(circle, var(--dot-c) 50%, black(0) 50%) calc(50% + var(--dot) * 7) calc(var(--dot) * 6),
+                      radial-gradient(circle, var(--dot-c) 50%, black(0) 50%) calc(50% + var(--dot) * 7) calc(var(--dot) * 7),
+                      radial-gradient(circle, var(--dot-c) 50%, black(0) 50%) calc(50% + var(--dot) * 7) calc(var(--dot) * 8),
+                      radial-gradient(circle, var(--dot-c) 50%, black(0) 50%) calc(50% + var(--dot) * 7) calc(var(--dot) * 9),
+                      radial-gradient(circle, var(--dot-c) 50%, black(0) 50%) calc(50% + var(--dot) * 9) calc(var(--dot) * 5), // N
+                      radial-gradient(circle, var(--dot-c) 50%, black(0) 50%) calc(50% + var(--dot) * 9) calc(var(--dot) * 6),
+                      radial-gradient(circle, var(--dot-c) 50%, black(0) 50%) calc(50% + var(--dot) * 9) calc(var(--dot) * 7),
+                      radial-gradient(circle, var(--dot-c) 50%, black(0) 50%) calc(50% + var(--dot) * 9) calc(var(--dot) * 8),
+                      radial-gradient(circle, var(--dot-c) 50%, black(0) 50%) calc(50% + var(--dot) * 9) calc(var(--dot) * 9),
+                      radial-gradient(circle, var(--dot-c) 50%, black(0) 50%) calc(50% + var(--dot) * 10) calc(var(--dot) * 6),
+                      radial-gradient(circle, var(--dot-c) 50%, black(0) 50%) calc(50% + var(--dot) * 11) calc(var(--dot) * 7),
+                      radial-gradient(circle, var(--dot-c) 50%, black(0) 50%) calc(50% + var(--dot) * 12) calc(var(--dot) * 5),
+                      radial-gradient(circle, var(--dot-c) 50%, black(0) 50%) calc(50% + var(--dot) * 12) calc(var(--dot) * 6),
+                      radial-gradient(circle, var(--dot-c) 50%, black(0) 50%) calc(50% + var(--dot) * 12) calc(var(--dot) * 7),
+                      radial-gradient(circle, var(--dot-c) 50%, black(0) 50%) calc(50% + var(--dot) * 12) calc(var(--dot) * 8),
+                      radial-gradient(circle, var(--dot-c) 50%, black(0) 50%) calc(50% + var(--dot) * 12) calc(var(--dot) * 9),
+                      radial-gradient(circle, var(--dot-c) 50%, black(0) 50%) calc(50% - var(--dot) * 9) calc(var(--dot) * 11), // O
+                      radial-gradient(circle, var(--dot-c) 50%, black(0) 50%) calc(50% - var(--dot) * 9) calc(var(--dot) * 12),
+                      radial-gradient(circle, var(--dot-c) 50%, black(0) 50%) calc(50% - var(--dot) * 9) calc(var(--dot) * 13),
+                      radial-gradient(circle, var(--dot-c) 50%, black(0) 50%) calc(50% - var(--dot) * 8) calc(var(--dot) * 10),
+                      radial-gradient(circle, var(--dot-c) 50%, black(0) 50%) calc(50% - var(--dot) * 8) calc(var(--dot) * 14),
+                      radial-gradient(circle, var(--dot-c) 50%, black(0) 50%) calc(50% - var(--dot) * 7) calc(var(--dot) * 10),
+                      radial-gradient(circle, var(--dot-c) 50%, black(0) 50%) calc(50% - var(--dot) * 7) calc(var(--dot) * 14),
+                      radial-gradient(circle, var(--dot-c) 50%, black(0) 50%) calc(50% - var(--dot) * 6) calc(var(--dot) * 11),
+                      radial-gradient(circle, var(--dot-c) 50%, black(0) 50%) calc(50% - var(--dot) * 6) calc(var(--dot) * 12),
+                      radial-gradient(circle, var(--dot-c) 50%, black(0) 50%) calc(50% - var(--dot) * 6) calc(var(--dot) * 13),
+                      radial-gradient(circle, var(--dot-c) 50%, black(0) 50%) calc(50% - var(--dot) * 4) calc(var(--dot) * 10), // P
+                      radial-gradient(circle, var(--dot-c) 50%, black(0) 50%) calc(50% - var(--dot) * 4) calc(var(--dot) * 11),
+                      radial-gradient(circle, var(--dot-c) 50%, black(0) 50%) calc(50% - var(--dot) * 4) calc(var(--dot) * 12),
+                      radial-gradient(circle, var(--dot-c) 50%, black(0) 50%) calc(50% - var(--dot) * 4) calc(var(--dot) * 13),
+                      radial-gradient(circle, var(--dot-c) 50%, black(0) 50%) calc(50% - var(--dot) * 4) calc(var(--dot) * 14),
+                      radial-gradient(circle, var(--dot-c) 50%, black(0) 50%) calc(50% - var(--dot) * 3) calc(var(--dot) * 10),
+                      radial-gradient(circle, var(--dot-c) 50%, black(0) 50%) calc(50% - var(--dot) * 3) calc(var(--dot) * 12),
+                      radial-gradient(circle, var(--dot-c) 50%, black(0) 50%) calc(50% - var(--dot) * 2) calc(var(--dot) * 10),
+                      radial-gradient(circle, var(--dot-c) 50%, black(0) 50%) calc(50% - var(--dot) * 2) calc(var(--dot) * 12),
+                      radial-gradient(circle, var(--dot-c) 50%, black(0) 50%) calc(50% - var(--dot) * 1) calc(var(--dot) * 11),
+                      radial-gradient(circle, var(--dot-c) 50%, black(0) 50%) calc(50% + var(--dot) * 1) calc(var(--dot) * 10), // E
+                      radial-gradient(circle, var(--dot-c) 50%, black(0) 50%) calc(50% + var(--dot) * 1) calc(var(--dot) * 11),
+                      radial-gradient(circle, var(--dot-c) 50%, black(0) 50%) calc(50% + var(--dot) * 1) calc(var(--dot) * 12),
+                      radial-gradient(circle, var(--dot-c) 50%, black(0) 50%) calc(50% + var(--dot) * 1) calc(var(--dot) * 13),
+                      radial-gradient(circle, var(--dot-c) 50%, black(0) 50%) calc(50% + var(--dot) * 1) calc(var(--dot) * 14),
+                      radial-gradient(circle, var(--dot-c) 50%, black(0) 50%) calc(50% + var(--dot) * 2) calc(var(--dot) * 10),
+                      radial-gradient(circle, var(--dot-c) 50%, black(0) 50%) calc(50% + var(--dot) * 2) calc(var(--dot) * 12),
+                      radial-gradient(circle, var(--dot-c) 50%, black(0) 50%) calc(50% + var(--dot) * 2) calc(var(--dot) * 14),
+                      radial-gradient(circle, var(--dot-c) 50%, black(0) 50%) calc(50% + var(--dot) * 3) calc(var(--dot) * 10),
+                      radial-gradient(circle, var(--dot-c) 50%, black(0) 50%) calc(50% + var(--dot) * 3) calc(var(--dot) * 12),
+                      radial-gradient(circle, var(--dot-c) 50%, black(0) 50%) calc(50% + var(--dot) * 3) calc(var(--dot) * 14),
+                      radial-gradient(circle, var(--dot-c) 50%, black(0) 50%) calc(50% + var(--dot) * 5) calc(var(--dot) * 10), // N
+                      radial-gradient(circle, var(--dot-c) 50%, black(0) 50%) calc(50% + var(--dot) * 5) calc(var(--dot) * 11),
+                      radial-gradient(circle, var(--dot-c) 50%, black(0) 50%) calc(50% + var(--dot) * 5) calc(var(--dot) * 12),
+                      radial-gradient(circle, var(--dot-c) 50%, black(0) 50%) calc(50% + var(--dot) * 5) calc(var(--dot) * 13),
+                      radial-gradient(circle, var(--dot-c) 50%, black(0) 50%) calc(50% + var(--dot) * 5) calc(var(--dot) * 14),
+                      radial-gradient(circle, var(--dot-c) 50%, black(0) 50%) calc(50% + var(--dot) * 6) calc(var(--dot) * 11),
+                      radial-gradient(circle, var(--dot-c) 50%, black(0) 50%) calc(50% + var(--dot) * 7) calc(var(--dot) * 12),
+                      radial-gradient(circle, var(--dot-c) 50%, black(0) 50%) calc(50% + var(--dot) * 8) calc(var(--dot) * 10),
+                      radial-gradient(circle, var(--dot-c) 50%, black(0) 50%) calc(50% + var(--dot) * 8) calc(var(--dot) * 11),
+                      radial-gradient(circle, var(--dot-c) 50%, black(0) 50%) calc(50% + var(--dot) * 8) calc(var(--dot) * 12),
+                      radial-gradient(circle, var(--dot-c) 50%, black(0) 50%) calc(50% + var(--dot) * 8) calc(var(--dot) * 13),
+                      radial-gradient(circle, var(--dot-c) 50%, black(0) 50%) calc(50% + var(--dot) * 8) calc(var(--dot) * 14)
+          background-repeat: no-repeat
+          background-size: var(--dot) var(--dot)
+          animation: marquee 8s steps(2) infinite
+
+  //- CUBBY LANDSCAPE
+  //--------------------------------------
+
+  @container cubby (aspect-ratio > 1/1)
+    .marquee
+      .box-front
+        border-top: 0
+        &::after
+          content: ''
+          width: calc(100% - 4px)
+          height: calc(100% + 2px)
+          position: absolute
+          bottom: 0
+          border-top: var(--dotted-w) dotted black
+          border-radius: var(--box-radius)
+          z-index: 1
+
+@keyframes marquee
+  0%
+    transform: translate(-50%, 0)
+  66.66%, 100%
+    transform: translate(-50%, calc(var(--dot) * -10))
